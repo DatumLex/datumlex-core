@@ -1,5 +1,4 @@
 """End-to-end synthetic job: archived source -> CLI -> isolated import."""
-import hashlib
 import importlib.util
 import io
 import json
@@ -8,10 +7,11 @@ import tempfile
 import uuid
 from pathlib import Path
 from unittest.mock import patch
-from src.nlp.contracts import windows_path
 
 from django.test import TestCase
-from src.db.models import NlpDocument,NlpExtraction
+
+from src.db.models import NlpDocument, NlpExtraction
+from src.nlp.contracts import windows_path
 
 PROJECT=Path(__file__).resolve().parents[2]
 

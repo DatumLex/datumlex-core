@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 from django.core.cache import cache
 from django.test import SimpleTestCase, override_settings
+
 from src.db.models import LegalNarrativeDraft
 from src.services import legal_chat as chat
 from tests import test_nlp_dashboard as fixtures

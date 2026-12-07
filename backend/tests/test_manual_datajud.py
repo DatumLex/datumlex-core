@@ -1,13 +1,14 @@
 """Synthetic tests for the manual recovery's canonical normalization contract."""
+import sys
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
-import sys
 
 from django.test import TestCase
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
 from popular_datajud_historico import normalize_backup
+
 from src.db.models import ExtractionRun, FactProcess
 from src.db.subject_catalog import DEFAULT_DATAJUD_SUBJECT_CODES
 from src.etl.loader import load_record

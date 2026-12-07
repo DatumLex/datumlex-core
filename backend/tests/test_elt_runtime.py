@@ -2,12 +2,14 @@ import json
 import sqlite3
 import sys
 import tempfile
+import unittest
 from pathlib import Path
 from types import SimpleNamespace
-import unittest
 from unittest.mock import patch
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools/nlp_validation'))
-from etl_runtime import Runtime,file_lock,archive_bytes
+from etl_runtime import Runtime, archive_bytes
+
 
 class ELTRuntimeTests(unittest.TestCase):
     def test_roles_can_run_separately_and_duplicate_role_is_blocked(self):
