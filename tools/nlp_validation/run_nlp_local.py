@@ -10,13 +10,14 @@ from pathlib import Path
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ROOT = PROJECT_ROOT / 'backend/data/operations'
-BACKEND = PROJECT_ROOT / 'backend'
-sys.path.insert(0, str(BACKEND))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
 from src.db.court_catalog import ACTIVE_COURTS
 from src.nlp.contracts import bytes_hash  # noqa: E402
 from src.services.period import today  # noqa: E402
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+ROOT = PROJECT_ROOT / 'backend/data/operations'
+BACKEND = PROJECT_ROOT / 'backend'
 
 
 def main():

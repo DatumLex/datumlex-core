@@ -4,11 +4,12 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-PROJECT = Path(__file__).resolve().parents[2]
-ROOT = PROJECT / 'backend/data/operations'
-sys.path.insert(0, str(PROJECT / 'backend'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
 from src.db.court_catalog import ACTIVE_COURTS as COURTS
 from src.services.period import today
+
+PROJECT = Path(__file__).resolve().parents[2]
+ROOT = PROJECT / 'backend/data/operations'
 
 
 def main():
