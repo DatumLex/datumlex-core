@@ -2,7 +2,8 @@ from io import BytesIO
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-from django.test import TestCase, SimpleTestCase
+from django.test import SimpleTestCase, TestCase
+
 from src.db.models import ExtractionRun
 from src.etl.loader import load_record
 from src.etl.transformer import normalize
