@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-06",
+  "read_only": true,
+  "services": [
+    {
+      "id": "srv-dbed9d0473hc73cuknh0",
+      "name": "datumlex-demo-api",
+      "branch": "main",
+      "autoDeploy": "yes",
+      "autoDeployTrigger": "commit",
+      "repo": "https://github.com/DatumLex/datumlex-core",
+      "url": "https://datumlex-demo-api.onrender.com",
+      "healthCheckPath": "/api/health/"
+    },
+    {
+      "id": "srv-dbed5jrrjlhs73fall7g",
+      "name": "datumlex-demo-web",
+      "branch": "main",
+      "autoDeploy": "yes",
+      "autoDeployTrigger": "commit",
+      "repo": "https://github.com/DatumLex/datumlex-core",
+      "url": "https://datumlex-demo-web.onrender.com"
+    }
+  ],
+  "recent_deploys": [
+    [
+      {
+        "id": "dep-dc1kdmrl550s73eokb3g",
+        "status": "live",
+        "sha": "bc45cda8cf0546f6814943beb83c97ef17d87ec4",
+        "trigger": "api",
+        "createdAt": "2026-11-22T19:47:39.595433Z"
+      },
+      {
+        "id": "dep-dbvm8g8ae00c73br8ja0",
+        "status": "deactivated",
+        "sha": "bc45cda8cf0546f6814943beb83c97ef17d87ec4",
+        "trigger": "new_commit",
+        "createdAt": "2026-11-19T21:04:01.223228Z"
+      },
+      {
+        "id": "dep-dbv32aff3r2c73fcv5hg",
+        "status": "deactivated",
+        "sha": "9951009f88687e1ce8b63b5d8e4aef937779968c",
+        "trigger": "new_commit",
+        "createdAt": "2026-11-18T23:13:45.099365Z"
+      },
+      {
+        "id": "dep-dbtq9ubm8hqs73f5996g",
+        "status": "deactivated",
+        "sha": "bd8ece360a1cbc8373f8ee2177ed0ae54fe43dda",
+        "trigger": "new_commit",
+        "createdAt": "2026-11-17T00:51:06.00826Z"
+      },
+      {
+        "id": "dep-dbtq4sbm8hqs73f53cv0",
+        "status": "deactivated",
+        "sha": "aec083c3918b2755b1994c73cf3a952ad6cfa07e",
+        "trigger": "new_commit",
+        "createdAt": "2026-11-17T00:40:17.244336Z"
+      }
+    ],
+    [
+      {
+        "id": "dep-dbvm8g8ae00c73br8jhg",
+        "status": "live",
+        "sha": "bc45cda8cf0546f6814943beb83c97ef17d87ec4",
+        "trigger": "new_commit",
+        "createdAt": "2026-11-19T21:04:01.325819Z"
+      },
+      {
+        "id": "dep-dbv32aff3r2c73fcv5p0",
+        "status": "deactivated",
+        "sha": "9951009f88687e1ce8b63b5d8e4aef937779968c",
+        "trigger": "new_commit",
+        "createdAt": "2026-11-18T23:13:45.132617Z"
+      },
+      {
+        "id": "dep-dbtq9ujm8hqs73f599dg",
+        "status": "deactivated",
+        "sha": "bd8ece360a1cbc8373f8ee2177ed0ae54fe43dda",
+        "trigger": "new_commit",
+        "createdAt": "2026-11-17T00:51:06.041318Z"
+      },
+      {
+        "id": "dep-dbtq4sbm8hqs73f53d60",
+        "status": "deactivated",
+        "sha": "aec083c3918b2755b1994c73cf3a952ad6cfa07e",
+        "trigger": "new_commit",
+        "createdAt": "2026-11-17T00:40:17.289352Z"
+      },
+      {
+        "id": "dep-dbtoem142hec73djuij0",
+        "status": "deactivated",
+        "sha": "a4d764b4a295dc3717a9e3bffb3c767e79c45c89",
+        "trigger": "new_commit",
+        "createdAt": "2026-11-16T22:44:40.693117Z"
+      }
+    ]
+  ]
+}
