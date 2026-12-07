@@ -25,6 +25,8 @@ completion evidence remain separate.
 
 ## Local Installation and Setup
 
+CI operation and review: [two-stage continuous integration](docs/operations/CONTINUOUS-INTEGRATION.md).
+
 See the [step-by-step installation guide](INSTALLATION-GUIDE.md) to install prerequisites, run the backend and frontend, and load the database data.
 
 ## Extraction automation on Windows
