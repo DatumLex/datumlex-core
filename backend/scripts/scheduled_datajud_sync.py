@@ -10,10 +10,11 @@ from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 
-BACKEND = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(BACKEND))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.db.court_catalog import ACTIVE_COURTS as COURTS
 from src.db.subject_catalog import DEFAULT_DATAJUD_SUBJECT_CODES_CSV
+
+BACKEND = Path(__file__).resolve().parents[1]
 
 PYTHON = Path(sys.executable)
 LOG_DIR = BACKEND / "data"
