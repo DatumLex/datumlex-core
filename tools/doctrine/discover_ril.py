@@ -1,14 +1,16 @@
 """Bounded discovery of scholarly articles from official Senate RIL issue indexes."""
-import json
 import hashlib
+import json
 import re
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlparse
-from collect_doctrine import ROOT, fetch, CitationMetadata, parse_date
+from urllib.parse import urljoin
+
+from collect_doctrine import ROOT, CitationMetadata, fetch, parse_date
+
 from src.services.period import today
 
 ARTICLE = re.compile(r'^https://www12\.senado\.leg\.br/ril/edicoes/\d+/\d+/ril_v\d+_n\d+_p\d+(?:\.pdf(?:/view)?)?$')

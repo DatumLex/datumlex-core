@@ -1,12 +1,14 @@
-import unittest
-import tempfile
 import json
-from pathlib import Path
-import collect_doctrine
-from unittest.mock import MagicMock, patch
-from collect_doctrine import page_text
+import tempfile
+import unittest
 from datetime import date
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+import collect_doctrine
+from collect_doctrine import page_text
 from discover_ril import ArticleLinks, issue_urls, relevant_title
+
 
 class DiscoveryTests(unittest.TestCase):
     def test_pdf_view_and_article_links_are_canonicalized_once(self):

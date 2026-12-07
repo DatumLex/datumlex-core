@@ -1,7 +1,9 @@
 """Extract archived PDFs and import bibliography offline; never fetch publishers."""
 import json
-from collect_doctrine import ROOT, import_manifest, extract_entry
-from etl_runtime import atomic_json,file_lock
+
+from collect_doctrine import ROOT, extract_entry, import_manifest
+from etl_runtime import atomic_json, file_lock
+
 
 def main():
     path=ROOT/'manifest.json';manifest=json.loads(path.read_text(encoding='utf8'))

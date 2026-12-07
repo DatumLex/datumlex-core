@@ -1,8 +1,10 @@
 """Discover and preserve original doctrine artifacts without database writes."""
 import argparse
 import json
-from discover_ril import discover
+
 from collect_doctrine import collect
+from discover_ril import discover
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--limit',type=int,default=50)
     args=parser.parse_args();urls=discover(limit=args.limit)

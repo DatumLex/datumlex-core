@@ -1,15 +1,15 @@
 """Acquire publicly available doctrine PDFs and page-linked text, never legal approval."""
 import argparse
-from datetime import datetime
 import hashlib
-from html.parser import HTMLParser
 import io
 import json
 import os
 import re
-from pathlib import Path
 import sys
 import time
+from datetime import datetime
+from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import urlopen
 
@@ -19,8 +19,9 @@ PROJECT = Path(__file__).resolve().parents[2]
 ROOT = PROJECT / 'backend/data/operations/doctrine'
 sys.path.insert(0, str(PROJECT / 'backend'))
 sys.path.insert(0, str(PROJECT / 'tools/nlp_validation'))
-from src.services.period import today
 from datetime import date
+
+from src.services.period import today
 
 # Exact publisher landing pages; titles, authors and dates are read from citation metadata.
 RIL_PAGES = [
@@ -181,8 +182,9 @@ def import_manifest(manifest):
     import django
     django.setup()
     from django.conf import settings
-    from src.db.models import LegalReference
     from django.db import transaction
+
+    from src.db.models import LegalReference
     config = settings.DATABASES['default']
     if config['ENGINE'] != 'django.db.backends.sqlite3' and config.get('HOST') not in ('localhost', '127.0.0.1', '::1'):
         raise ValueError('Only a local database may receive the doctrine corpus')
