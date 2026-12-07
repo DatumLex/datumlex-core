@@ -9,12 +9,12 @@ from django.db import transaction
 from django.utils import timezone
 
 from src.api.datajud_client import DataJudClient, DataJudError
+from src.db.court_catalog import ACTIVE_COURTS as COURTS
 from src.db.models import ExtractionRun, RejectedRecord
 from src.db.subject_catalog import DEFAULT_DATAJUD_SUBJECT_CODES_CSV
 from src.etl.loader import load_record
 from src.etl.transformer import InvalidRecord, normalize
 from src.services.period import HISTORY_START, today
-from src.db.court_catalog import ACTIVE_COURTS as COURTS
 
 
 class Command(BaseCommand):
