@@ -1,12 +1,12 @@
 """Collect official STJ/TST ementas, explicitly separate from complete decisions."""
 import argparse
-from datetime import date, datetime
 import hashlib
 import json
-from pathlib import Path
 import re
 import sys
 import time
+from datetime import date, datetime
+from pathlib import Path
 from urllib.request import Request, urlopen
 
 PROJECT = Path(__file__).resolve().parents[2]

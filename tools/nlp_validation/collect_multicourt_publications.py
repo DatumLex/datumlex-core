@@ -1,17 +1,18 @@
 """Bounded civil-liability acórdão publications across the ten active courts."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, timedelta
 import hashlib
 import html
 import json
-from pathlib import Path
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date, timedelta
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen
-from collect_djen_acordaos import ROOT, COURTS, ENDPOINT, is_acordao
+
+from collect_djen_acordaos import COURTS, ENDPOINT, ROOT, is_acordao
+
 from src.services.period import today
 
 

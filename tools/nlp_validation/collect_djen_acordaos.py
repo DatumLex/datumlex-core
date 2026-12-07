@@ -4,21 +4,22 @@ Only GET is used. Publication type, source court and date are verified locally:
 unknown API filters are never trusted as proof that a result is an acórdão.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import timedelta
 import hashlib
 import json
-from pathlib import Path
 import re
 import sys
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import timedelta
+from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
 PROJECT = Path(__file__).resolve().parents[2]
 ROOT = PROJECT / 'backend/data/operations'
 sys.path.insert(0, str(PROJECT / 'backend'))
-from src.db.court_catalog import ACTIVE_COURTS as COURTS, matches_source
+from src.db.court_catalog import ACTIVE_COURTS as COURTS
+from src.db.court_catalog import matches_source
 from src.services.period import today
 
 ENDPOINT = 'https://comunicaapi.pje.jus.br/api/v1/comunicacao'

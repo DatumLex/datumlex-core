@@ -1,10 +1,11 @@
 """Supplement the running TJDFT collector without racing its NLP/import writer."""
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
-from datetime import datetime,timezone
+from datetime import datetime, timezone
+from pathlib import Path
+
 PROJECT=Path(__file__).resolve().parents[2];BACKEND=PROJECT/'backend'
 sys.path.insert(0,str(BACKEND))
 
