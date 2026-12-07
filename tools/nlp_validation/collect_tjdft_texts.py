@@ -14,10 +14,11 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
+from src.services.period import today
+
 PROJECT = Path(__file__).resolve().parents[2]
 ROOT = PROJECT / 'backend/data/operations'
-sys.path.insert(0, str(PROJECT / 'backend'))
-from src.services.period import today
 
 ENDPOINT = 'https://jurisdf.tjdft.jus.br/api/v1/pesquisa'
 

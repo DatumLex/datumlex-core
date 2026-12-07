@@ -9,12 +9,13 @@ from datetime import date as calendar_date
 from datetime import datetime, timezone
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-BASE = PROJECT_ROOT / "backend/data/operations"
-sys.path.insert(0, str(PROJECT_ROOT / "backend"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
 from src.nlp.adapters import read_source
 from src.nlp.contracts import fingerprint
 from src.nlp.extraction import RULES_VERSION, extract
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+BASE = PROJECT_ROOT / "backend/data/operations"
 
 LABELS = ("CITED_AUTHORITY", "LEGAL_THESIS", "LEGAL_GROUND")
 ADOPTIONS = ("adopted", "rejected", "mentioned", "uncertain", "not_applicable")
