@@ -4,14 +4,14 @@ Default: read-only plan. --gravar enables writes. Remote collection is opt-in.
 Uses the project's canonical courts, subjects, normalizer, loader and NLP.
 """
 import argparse
+import json
+import os
+import subprocess
+import sys
 from collections import Counter
 from contextlib import ExitStack
 from datetime import date, timedelta
-import json
-import os
 from pathlib import Path
-import subprocess
-import sys
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 LOCKS = ExitStack()
@@ -65,16 +65,17 @@ def main():
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
     import django
     django.setup()
+    import psycopg
     from django.conf import settings
     from django.core.management import call_command
     from django.db import transaction
     from django.db.models import Exists, OuterRef, Subquery
     from django.utils import timezone
-    import psycopg
     from psycopg.rows import dict_row
+
     from src.db.court_catalog import ACTIVE_COURTS
-    from src.db.subject_catalog import DEFAULT_DATAJUD_SUBJECT_CODES
     from src.db.models import ExtractionRun, FactProcess, NlpExtraction, NlpTextVersion
+    from src.db.subject_catalog import DEFAULT_DATAJUD_SUBJECT_CODES
     from src.etl.loader import load_record
     from src.nlp.adapters import read_source
     from src.nlp.topics import TOPICS
