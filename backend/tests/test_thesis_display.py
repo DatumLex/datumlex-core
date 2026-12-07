@@ -1,8 +1,11 @@
 import json
+
 from django.test import RequestFactory, TestCase
+
 from src.db.models import LegalReference
 from src.nlp.thesis_display import describe_thesis
 from src.routes.statistics import alignment
+
 
 class ThesisDisplayTests(TestCase):
     def test_extractive_summary_preserves_negation_and_conditions(self):

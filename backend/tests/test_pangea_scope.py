@@ -2,11 +2,13 @@
 import io
 import json
 from unittest.mock import patch
-from django.test import SimpleTestCase, TestCase
+
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from src.api.pangea_client import PangeaPublicSearchClient, PangeaError
-from src.api.pangea_scope import selected_courts, public_judicial_url
+from django.test import SimpleTestCase, TestCase
+
+from src.api.pangea_client import PangeaError, PangeaPublicSearchClient
+from src.api.pangea_scope import public_judicial_url, selected_courts
 from src.db.models import LegalReference, PangeaImportRun
 from src.services.pangea_report import report_references
 

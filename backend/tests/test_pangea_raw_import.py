@@ -3,10 +3,13 @@ import io
 import json
 import tempfile
 from pathlib import Path
+
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.test import TestCase,override_settings
-from src.db.models import LegalReference,PangeaImportRun
+from django.test import TestCase, override_settings
+
+from src.db.models import LegalReference, PangeaImportRun
+
 
 class PangeaRawImportTests(TestCase):
     def archive(self,root,payload):

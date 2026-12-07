@@ -2,11 +2,13 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+
 from src.nlp.cache import ComputationCache
 from src.nlp.contracts import bytes_hash
 from src.nlp.extraction import extract
 from src.nlp.journal import Journal
 from src.nlp.pipeline import process
+
 
 class ComputationCacheTests(unittest.TestCase):
     def setUp(self):
