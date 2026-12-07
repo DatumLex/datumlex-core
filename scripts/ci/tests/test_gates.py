@@ -103,3 +103,18 @@ class GateTests(unittest.TestCase):
                                         cwd=check.BACKEND, env=env, capture_output=True, text=True, check=False)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("disposable loopback datumlex_ci", result.stderr)
+
+    def test_secondary_tool_suite_failures_cannot_be_reported_as_success(self):
+        for failing in ("doctrine", "nlp_validation"):
+            calls = []
+
+            def execute(command, **kwargs):
+                calls.append(command)
+                failed = "unittest" in command and f"../tools/{failing}" in command
+                return SimpleNamespace(returncode=1 if failed else 0,
+                                       stdout="fixture-sha\n" if "rev-parse" in command else "")
+
+            with self.subTest(suite=failing), tempfile.TemporaryDirectory() as temporary:
+                with patch.object(check, "OUTPUT", Path(temporary)), patch.object(check.subprocess, "run", side_effect=execute):
+                    self.assertEqual(check.run("integration"), 1)
+                self.assertTrue(any("unittest" in command and f"../tools/{failing}" in command for command in calls))

@@ -75,6 +75,12 @@ def run(stage):
             status = command("-m", "coverage", "run", "--branch", "--source=src", "--omit=*/migrations/*",
                              "-m", "pytest", "--ds=config.ci_settings", "-q", "-rs",
                              "--junitxml=" + str(OUTPUT / "integration.xml"))
+            if not status:
+                for suite in ("doctrine", "nlp_validation"):
+                    status = command("-m", "unittest", "discover", "-s", f"../tools/{suite}",
+                                     "-p", "test_*.py", "-v")
+                    if status:
+                        break
             if (OUTPUT / ".coverage").exists():
                 for report in [("xml", "-o", str(OUTPUT / "coverage.xml")),
                                ("html", "-d", str(OUTPUT / "coverage")), ("report",)]:
