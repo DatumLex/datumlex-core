@@ -3,11 +3,13 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import sys
 import time
-from etl_runtime import Runtime,atomic_json
+from pathlib import Path
+
 from collection_coverage import next_focused_query
+from etl_runtime import Runtime, atomic_json
+
 PROJECT=Path(__file__).resolve().parents[2];BACKEND=PROJECT/'backend';ROOT=BACKEND/'data/operations'
 sys.path.insert(0,str(BACKEND))
 

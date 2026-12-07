@@ -1,18 +1,19 @@
 """Offline, frozen NLP benchmark preparation and strict human-reference scoring."""
 import argparse
-from collections import Counter
-from datetime import date as calendar_date, datetime, timezone
 import hashlib
 import json
-from pathlib import Path
 import sys
+from collections import Counter
+from datetime import date as calendar_date
+from datetime import datetime, timezone
+from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BASE = PROJECT_ROOT / 'backend/data/operations'
 sys.path.insert(0, str(PROJECT_ROOT / 'backend'))
 from src.nlp.adapters import read_source
 from src.nlp.contracts import fingerprint
-from src.nlp.extraction import extract, RULES_VERSION
+from src.nlp.extraction import RULES_VERSION, extract
 
 LABELS = ('CITED_AUTHORITY', 'LEGAL_THESIS', 'LEGAL_GROUND')
 ADOPTIONS = ('adopted', 'rejected', 'mentioned', 'uncertain', 'not_applicable')
