@@ -1,10 +1,10 @@
 """Read-only Portuguese terminal summary of archived ETL state and volumes."""
 import json
+import sqlite3
 from collections import Counter, deque
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
-import sqlite3
 
 ROOT = Path(__file__).resolve().parents[1] / 'data/operations'
 STATES = {

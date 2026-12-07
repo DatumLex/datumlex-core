@@ -1,7 +1,7 @@
 """Task Scheduler entry point for automatic DataJud and Pangea/BNP syncs."""
 
-import logging
 import json
+import logging
 import subprocess
 import sys
 from logging.handlers import RotatingFileHandler
@@ -12,8 +12,8 @@ from dotenv import load_dotenv
 
 BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
-from src.db.subject_catalog import DEFAULT_DATAJUD_SUBJECT_CODES_CSV
 from src.db.court_catalog import ACTIVE_COURTS as COURTS
+from src.db.subject_catalog import DEFAULT_DATAJUD_SUBJECT_CODES_CSV
 
 PYTHON = Path(sys.executable)
 LOG_DIR = BACKEND / "data"

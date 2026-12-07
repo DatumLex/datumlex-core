@@ -1,10 +1,10 @@
 """Check clone-local ETL prerequisites without collecting data or migrating."""
 import json
-from pathlib import Path
 import os
 import shutil
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 from uuid import uuid4
 
 BACKEND = Path(__file__).resolve().parents[1]
