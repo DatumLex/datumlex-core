@@ -3,10 +3,14 @@ import hashlib
 import json
 from datetime import date
 from urllib.parse import urlparse
+
 from django.db.models import Count, F, Max, Q
+
 from src.db.models import LegalCorpusItem, LegalCorpusTopicMatch
+from src.nlp.topics import TOPICS
+from src.nlp.topics import classify as classify
+from src.nlp.topics import folded as folded
 from src.services.statistics_service import InvalidQuery, filtered_processes
-from src.nlp.topics import TOPICS, classify, folded
 
 VERSION = 'lexical_candidate_v1'
 CATEGORIES = ('jurisprudence','precedent','doctrine')

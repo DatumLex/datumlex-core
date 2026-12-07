@@ -9,6 +9,13 @@ from src.db.models import LegalCorpusItem, LegalCorpusTopicMatch, LegalReference
 from src.services.corpus_catalog import classify, inventory, safe_url
 
 class CorpusLexicalTests(SimpleTestCase):
+    def test_topic_helpers_remain_compatible_public_exports(self):
+        from src.nlp import topics
+        from src.services import corpus_catalog
+
+        self.assertIs(corpus_catalog.classify, topics.classify)
+        self.assertIs(corpus_catalog.folded, topics.folded)
+
     def test_accents_and_multi_topic_candidates(self):
         matches=classify('Responsabilidade no transporte aéreo. Danos morais e materiais; reparação integral.')
         self.assertIn('transporte-aereo',matches)
