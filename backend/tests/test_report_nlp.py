@@ -2,16 +2,16 @@
 from io import BytesIO
 from uuid import uuid4
 
-from django.test import TestCase
 from pypdf import PdfReader
 
 from src.services.nlp_evidence import persist_result
 from src.services.report_nlp import report_nlp
 from tests.access_helpers import authorize_data
+from tests.snapshot_helpers import SnapshotTestCase
 from tests.test_nlp_evidence import fixture, rehash
 
 
-class ReportNlpTests(TestCase):
+class ReportNlpTests(SnapshotTestCase):
     scope = dict(court='TJDFT', subject=None, start='2024-01-01', end='2024-12-31')
 
     def document(self, key, day=None, court='TJDFT', subject_codes=None, version='1'):

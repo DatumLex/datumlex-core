@@ -2,19 +2,20 @@ from io import BytesIO
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-from django.test import SimpleTestCase, TestCase
+from django.test import SimpleTestCase
 
 from src.db.models import ExtractionRun
 from src.etl.loader import load_record
 from src.etl.transformer import normalize
 from src.services.excel_report import workbook
 from tests.access_helpers import authorize_data
+from tests.snapshot_helpers import SnapshotTestCase
 from tests.test_pipeline import SCOPE, hit
 
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
 
-class ExcelTests(TestCase):
+class ExcelTests(SnapshotTestCase):
     def setUp(self):
         authorize_data(self.client)
         run = ExtractionRun.objects.create(scope=SCOPE, status="sample")
