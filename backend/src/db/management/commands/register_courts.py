@@ -1,7 +1,7 @@
 from django.core.management.base import BaseCommand
 
 from src.accounts.models import Court
-from src.db.court_catalog import COURT_NAMES, ACTIVE_COURTS
+from src.db.court_catalog import ACTIVE_COURTS, COURT_NAMES
 
 
 class Command(BaseCommand):

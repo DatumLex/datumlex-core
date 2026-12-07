@@ -3,14 +3,16 @@ import hashlib
 import io
 import json
 from pathlib import Path
+
 from django.conf import settings
 from django.core.management import call_command
-from django.core.management.base import BaseCommand,CommandError
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
+
 from src.api.pangea_scope import selected_courts
-from src.db.models import PangeaImportRun
 from src.db.management.commands.sync_pangea import _normalize, store_reference
+from src.db.models import PangeaImportRun
 
 
 def read_artifact(root,relative,sha):

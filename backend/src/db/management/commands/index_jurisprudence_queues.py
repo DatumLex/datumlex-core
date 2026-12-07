@@ -1,14 +1,17 @@
 """Expose verified newly collected texts in discovery while NLP is pending."""
 import json
 from pathlib import Path
+
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
-from src.db.models import LegalCorpusItem, LegalCorpusTopicMatch
+
 from src.db.court_catalog import ACTIVE_COURTS
+from src.db.models import LegalCorpusItem, LegalCorpusTopicMatch
 from src.nlp.adapters import read_source
-from src.services.corpus_catalog import classify, fingerprint, parse_date, safe_url, VERSION
+from src.services.corpus_catalog import VERSION, classify, fingerprint, parse_date, safe_url
 from src.services.period import HISTORY_START, today
+
 
 class Command(BaseCommand):
     help='Indexa textos coletados e verificados para descoberta; nao executa nem aprova NLP.'
