@@ -1,7 +1,7 @@
 """Import public Pangea precedents for the active courts with source and coverage provenance."""
 
-import io
 import hashlib
+import io
 import json
 import re
 from datetime import datetime
@@ -9,13 +9,13 @@ from html.parser import HTMLParser
 from urllib.parse import urlencode
 
 from django.conf import settings
-from django.core.management.base import BaseCommand, CommandError
 from django.core.management import call_command
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 
 from src.api.pangea_client import PangeaError, PangeaPublicSearchClient
-from src.api.pangea_scope import canonical_court, selected_courts, public_judicial_url
+from src.api.pangea_scope import canonical_court, public_judicial_url, selected_courts
 from src.db.court_catalog import ACTIVE_COURTS
 from src.db.models import LegalReference, PangeaImportRun
 

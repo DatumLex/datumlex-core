@@ -1,8 +1,9 @@
 """Dimensional reference implemented at DataJud document grain, not appeal grain."""
 
-from django.db import models
-from django.conf import settings
 import uuid
+
+from django.conf import settings
+from django.db import models
 
 from .evidence_models import (  # noqa: F401
     NlpDocument,

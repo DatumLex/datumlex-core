@@ -8,10 +8,10 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from .cache import ComputationCache
 from .contracts import SCHEMA_VERSION, bytes_hash, canonical, fingerprint, windows_path
 from .extraction import RULES_VERSION
 from .journal import Journal
-from .cache import ComputationCache
 from .pipeline import process
 
 
