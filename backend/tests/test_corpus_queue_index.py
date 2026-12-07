@@ -1,14 +1,17 @@
 import hashlib
 import io
 import json
-from pathlib import Path
 import tempfile
+from pathlib import Path
 from unittest.mock import patch
+
 from django.core.management import call_command
 from django.http import QueryDict
-from src.services.corpus_catalog import inventory
 from django.test import TestCase, override_settings
+
 from src.db.models import LegalCorpusItem, LegalCorpusTopicMatch, NlpDocument
+from src.services.corpus_catalog import inventory
+
 
 class CorpusQueueIndexTests(TestCase):
     @patch('src.db.management.commands.index_jurisprudence_queues.read_source')

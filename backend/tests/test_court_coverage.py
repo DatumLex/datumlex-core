@@ -1,18 +1,18 @@
 """Court expansion and content provenance, using synthetic engineering fixtures."""
 import json
-from pathlib import Path
 import tempfile
+from pathlib import Path
 
 from django.http import QueryDict
 from django.test import SimpleTestCase
 
 from src.db.court_catalog import COURTS, ENDPOINTS, matches_source
 from src.etl.transformer import normalize
-from src.nlp.adapters import read_source, SourceProblem
+from src.nlp.adapters import SourceProblem, read_source
 from src.nlp.contracts import bytes_hash
 from src.services.outcomes import classify
 from src.services.statistics_service import filtered_processes
-from tests.test_pipeline import hit, SCOPE
+from tests.test_pipeline import SCOPE, hit
 
 
 class CourtCoverageTests(SimpleTestCase):

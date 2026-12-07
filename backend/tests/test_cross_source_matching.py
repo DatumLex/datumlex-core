@@ -1,12 +1,13 @@
 import io
 import json
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request
-from unittest.mock import patch
 
 from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase
 
+from src.api.pangea_client import PangeaClient, PangeaError
 from src.db.models import (
     CrossSourceLinkCandidate,
     DecisionAssessment,
@@ -14,7 +15,6 @@ from src.db.models import (
     FactProcess,
     LegalReference,
 )
-from src.api.pangea_client import PangeaClient, PangeaError
 from src.etl.cross_source_matching import normalize_cnj_identifier
 from src.etl.loader import load_record
 from src.etl.transformer import normalize

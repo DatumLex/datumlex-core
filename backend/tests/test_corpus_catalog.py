@@ -1,12 +1,15 @@
 import io
 from datetime import date
+
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.http import QueryDict
-from django.test import TestCase, SimpleTestCase
+from django.test import SimpleTestCase, TestCase
+
 from src.accounts.models import Court
 from src.db.models import LegalCorpusItem, LegalCorpusTopicMatch, LegalReference
 from src.services.corpus_catalog import classify, inventory, safe_url
+
 
 class CorpusLexicalTests(SimpleTestCase):
     def test_topic_helpers_remain_compatible_public_exports(self):
