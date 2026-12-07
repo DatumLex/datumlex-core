@@ -1,8 +1,7 @@
 # Two-stage continuous integration
 
 Status: local implementation on `ci/two-stage-build`, based on main
-`bc45cda8cf0546f6814943beb83c97ef17d87ec4`. Publication, hosted execution,
-independent review and merge are pending authorization. CD has not started.
+`bc45cda8cf0546f6814943beb83c97ef17d87ec4`. The authorized quality batches have eliminated all local Ruff findings and both CI stages pass locally. Publication, hosted execution, independent review and merge are pending authorization. CD has not started.
 
 ## Scope and stages
 
@@ -60,13 +59,11 @@ Neither inventory presence nor `--write-inventory` can approve lint. Original Ru
 rules are unchanged, tests are not deselected and no expected result is weakened.
 The new CI code passes the full Ruff rules independently.
 
-An incremental allowlist was considered during preparation but was not retained,
-because it would not satisfy the instruction to preserve quality criteria. Final
-Commit Build is intentionally **not green** until inherited findings are fixed.
-Do not merge, enable deployment or call this increment Done. Plan bounded lint
-remediation in new Sprint 4 tasks; do not use this CI change to reexecute historical
-feature scopes or hide a broad unrelated reformat. Secondary job commands passed
-when run independently for diagnosis, but the real DAG must skip them while Ruff fails.
+An incremental allowlist was considered during preparation and rejected. The user
+then authorized small local cleanup batches. All 460 findings are now resolved,
+with identical configured rules and no new noqa. Both complete local stages pass.
+The inventory remains historical diagnosis, never an approval allowance. See
+CI-VALIDATION.md for batch results, source version, timings and approval limits.
 
 The transitive `cross-spawn` dependency was updated within existing constraints
 after npm audit found critical/high advisories. No new frontend package was added.

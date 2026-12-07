@@ -1,5 +1,105 @@
 # CI implementation: technical validation report
 
+## Authorized quality remediation — final local results
+
+The user authorized local remediation after the diagnosis. All local blockers are
+now eliminated; publication, hosted validation, independent review and merge remain
+pending approval. Tested source: `f562f26ea86d2272be99d60f5bdd5eff82ab1ffc`, with a
+clean working tree at execution. Subsequent changes are documentation only.
+
+| Validation | Final result |
+|---|---|
+| Exact configured repository-wide Ruff | **0 findings**, exit 0; same configuration/rules |
+| Backend Commit Build | **84 unit tests**, **14 CI tooling/gate tests**, configuration and strict lint pass |
+| Frontend Commit Build | Locked install, **10 tests**, **7 monitor tests**, ESLint, coverage and build pass; npm reports 0 vulnerabilities |
+| PostgreSQL Secondary Build | **290 passed, 1 inherited optional real-corpus skip**; migrations and coverage pass |
+| Existing tools added to Secondary Build | **6 doctrine + 18 NLP tests pass**; their failures propagate to the stage result |
+| Windows Secondary Build | **14 pass** |
+| Original test preservation | **297 existing test methods retained; no assertion AST changes** |
+| Workflow validation | actionlint passes; actual required-gate positive/negative tests pass |
+
+Both Commit Builds completed before either Secondary Build started in the local
+validation driver. Actual hosted scheduling, protected merge refusal and the
+Python 3.13/Node 24 Actions runtime are still pending authorized GitHub execution;
+local runtimes were Python 3.12 and Node 22.
+
+| Complete local command stage | Duration | Result |
+|---|---:|---|
+| Commit backend, including pinned pip install | 40.250 s | pass |
+| Commit frontend, including npm ci | 58.750 s | pass |
+| Secondary PostgreSQL, migrations/backend/tools/coverage | 191.203 s | pass |
+| Secondary Windows fixtures | 10.625 s | pass |
+
+Interpreter provisioning, GitHub checkout, queue time and artifact transfer are not
+part of these local durations. Exact logs and per-command timings are under
+`output/ci/final-quality-run/`. This is a local feedback measurement, not a claim
+that the hosted feedback objective or effectiveness on new Sprint 4 tasks is proven.
+
+### Batch results and preserved behavior
+
+The progression was **460 → 367 → 18 → 0**. The safe phase resolved the 94 identified
+findings; splitting one alias import into two lines exposed one additional E402.
+The mechanical phase removed all 347 E701/E702 with equivalent ASTs in 31 files
+and also resolved the two I001 cases containing `import django; django.setup()`.
+The final 18 E402 occurrences represented the reviewed bootstrap cases across
+10 scripts and were removed without changing effective paths or insertion order.
+A new regression imports each standalone script from a temporary working directory
+with network access prohibited and verifies its project/backend paths.
+
+One F401 autofix attempt removed a genuine public reexport: consumers import
+`classify` from `corpus_catalog`, despite no use inside that module. Tests rejected
+the batch before commit. `classify` and `folded` remain available as explicit
+reexports of the same objects; a new identity test protects that contract. The
+other four unused names were removed without changing their modules' behavior.
+No expected result or assertion was changed to make the batch pass.
+
+An initial formatter wrapper passed CRLF input through Windows text translation,
+creating extra blank lines and I001 noise. Those local results/commits were
+invalidated and replaced before publication. Input normalization was corrected,
+only the mechanical targets were restored to their tested safe-phase state, and
+all accepted mechanical batches were rerun with AST checks and tests. This tooling
+issue is not counted as an application defect or left in the final branch.
+
+Every accepted batch was tested before its commit. The branch contains **32 quality
+commits** separately from structural CI commits, including 17 automatic batches,
+9 mechanical batches, 4 manual bootstrap batches and 2 compatibility/import commits.
+The accepted quality range is `a7df118..b01745b`. The additional `f562f26` commit
+only adds existing tool suites and failure propagation to Secondary Build.
+New noqa allowances: **0**. Ruff configuration matches the original main byte-for-byte.
+
+Current backend coverage is **3,968/4,602 lines (86.22%)** and
+**1,078/1,434 branches (75.17%)**. Formatting changes the measured line/branch
+structure, so this must not be interpreted as a before/after quality trend. Coverage
+is collected for backend src, not a claim of complete collector/browser/legal coverage.
+
+### PR boundary and team approval
+
+The quality range changes **77 files, +3,712/-1,808 lines**, largely expansion of
+compact code. An independent quality PR is recommended to keep it separate from
+workflow/security/dependency review; small commits alone do not make a combined
+5,520-line change small. No independent branch or PR has been created or published.
+If the team approves extraction onto main, include the isolated Excel import-order
+correction already included in the earlier transactional-fixture commit; otherwise
+main's original extra I001 would remain. Revalidate that proposed base independently.
+Do not cherry-pick the transaction/ordering behavior changes as if they were formatting.
+
+The two feature stages remain CI then CD. Any supporting quality PR or companion
+publication in the separate documentation repository requires its own explicit
+approval. Preserve the required review/current-main policy and verify a pause or
+approved CI-gated configuration for **both Render services before any main merge**,
+including a supporting quality merge. No remote trigger has been changed.
+
+The development team is the internal customer. Link the actual new Sprint 4 tasks
+and capture their task → PR → checks → review → integration evidence after authorized
+publication. Do not automatically change old task status or claim that new sprint
+work has used a process that is only prepared locally. CD remains deferred until
+CI approval and integration. Results are ready for the user's review, not merge authority.
+
+Machine-readable closure: `docs/operations/evidence/ci-quality-remediation-2026-12-06.json`.
+The original investigation below is historical evidence of the problems encountered.
+
+## Initial investigation (historical)
+
 Date: 2026-12-06, America/Sao_Paulo. Internal customer: the DatumLex development
 team, which needs a reliable integration, validation, publication and monitoring
 process for **new Sprint 4 tasks**. Prior sprint findings are diagnostic inputs,
@@ -12,15 +112,14 @@ Two-stage CI and advisory monitoring are implemented locally on
 checkout, pending automation work and application database were preserved.
 
 PostgreSQL regressions, Windows compatibility, frontend tests/build and CI tooling
-pass. **Overall CI remains blocked by strict Ruff: 460 inherited diagnostics.**
+pass. **At the initial investigation, strict Ruff blocked CI with 460 inherited diagnostics; the authorized remediation above has resolved them.**
 No rule was disabled, no new skip/xfail was introduced, no existing assertion was
 weakened and no diagnostic inventory grants a waiver. Local passing commands are
 not an approved hosted pipeline, an accepted increment or a completed DoD.
 
 No push, PR creation, merge, deploy, task status change or remote configuration
 mutation has occurred. CD implementation has not started.
-The implementation and reports are uncommitted local changes on the named branch;
-there is no new published commit or PR number to cite.
+At that initial snapshot, implementation was uncommitted. It is now organized in local commits; no published commit or PR number is claimed.
 
 ## Source and method
 
@@ -119,10 +218,9 @@ Read-only GitHub inspection confirmed one required approval, stale-review dismis
 administrator enforcement, updated-main validation and the two required names.
 Actual remote merge refusal, queued/cancelled-run behavior and notification delivery
 still require an authorized hosted demonstration. No bypass or remote rule change
-was applied. With strict Ruff currently failing, the real DAG must not start the
-Secondary Builds; their manually executed results are diagnostic evidence only.
+was applied. During the initial Ruff failure, the real DAG could not start Secondary Builds; those first manually executed results were diagnostic evidence. Final local stage-barrier execution is recorded above.
 
-## Measured local stage times
+## Initial local stage measurements (historical)
 
 | Scope | Observed time | Result / interpretation |
 |---|---:|---|
@@ -149,11 +247,10 @@ UI/browser coverage. No unagreed minimum or fabricated improvement rate is claim
 See `RUFF-DIAGNOSIS.md` for code/type/severity/file classification and the proposed
 quality task. Identical tool/config/scope gives main **461** findings in 77 files
 and branch **460** in 76 files: zero introduced, one corrected import-order finding.
-All 460 remain strict gate errors. A read-only formatter experiment and exact
+All 460 were strict gate errors at the initial snapshot; the final count is zero. A read-only formatter experiment and exact
 fingerprint comparison provide feasibility evidence without broad source edits.
 
-The next step is a dedicated new Sprint 4 quality task, with small approved child
-deliveries and unchanged global acceptance criteria. Do not silently add allowances,
+The approved local batches above completed the technical cleanup; task linkage, independent acceptance and hosted evidence are still required. Do not silently add allowances,
 suppress rules, change test expectations or bundle unrelated historical feature work.
 
 ## Other implemented controls and evidence
