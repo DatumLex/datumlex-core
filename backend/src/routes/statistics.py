@@ -1,8 +1,5 @@
 from functools import wraps
 
-from src.nlp.thesis_display import describe_thesis
-from src.nlp.topics import TOPICS
-
 from django.db import DatabaseError, connection
 from django.db.models import Count, Max, Prefetch, Q
 from django.db.models.functions import TruncQuarter
@@ -14,14 +11,15 @@ from src.db.models import (
     DecisionAssessment,
     DimSubject,
     FactProcess,
-    LegalReference,
     LegalCorpusTopicMatch,
+    LegalReference,
     PangeaImportRun,
     ProcessMovement,
 )
+from src.nlp.thesis_display import describe_thesis
+from src.nlp.topics import TOPICS
 from src.services.outcomes import CODES, classify, summarize
 from src.services.precedent_usage import summarize as summarize_usage
-from src.services.subject_groups import grouped_options, matching_codes
 from src.services.statistics_service import (
     InvalidQuery,
     filtered_processes,
@@ -30,6 +28,7 @@ from src.services.statistics_service import (
     metadata_by_court,
     metrics,
 )
+from src.services.subject_groups import grouped_options, matching_codes
 
 
 def endpoint(function):

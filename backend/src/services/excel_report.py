@@ -1,9 +1,9 @@
 """Small OOXML writer: typed numbers and literal text, without formula execution."""
-from io import BytesIO
 import math
 import re
+from io import BytesIO
 from xml.sax.saxutils import escape, quoteattr
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile
 
 NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 INVALID_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
