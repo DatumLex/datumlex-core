@@ -6,6 +6,7 @@ from uuid import UUID
 from django.db import transaction
 from django.db.models import Max
 
+from src.db.court_catalog import COURTS
 from src.db.models import (
     NlpDocument,
     NlpEvidence,
@@ -16,7 +17,6 @@ from src.db.models import (
     NlpTextVersion,
 )
 from src.nlp.contracts import bytes_hash, fingerprint, validate_annotation, validate_result
-from src.db.court_catalog import COURTS
 
 
 class Conflict(ValueError):

@@ -4,8 +4,8 @@ Semantic support/conflict detection remains a human review responsibility.
 import json
 import re
 import time
-from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 from uuid import UUID, uuid4
 
 from django.conf import settings
