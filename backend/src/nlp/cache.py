@@ -2,7 +2,9 @@
 import json
 import sqlite3
 from pathlib import Path
+
 from .contracts import canonical, fingerprint
+
 
 class ComputationCache:
     def __init__(self,root):

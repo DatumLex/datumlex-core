@@ -4,6 +4,7 @@ No legal equivalence or decision link is inferred from shared vocabulary.
 """
 import re
 from collections import Counter
+
 from .topics import TOPICS, classify, folded
 
 STOP = set('a o as os um uma de da do das dos e em no na nos nas por para com que se ao aos ou quando sera ser nao somente pelo pela sua seu'.split())

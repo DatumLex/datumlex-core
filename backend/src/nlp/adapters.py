@@ -4,8 +4,9 @@ import json
 import unicodedata
 from pathlib import Path
 
-from .contracts import bytes_hash
 from src.db.court_catalog import matches_source
+
+from .contracts import bytes_hash
 
 
 class SourceProblem(ValueError):
