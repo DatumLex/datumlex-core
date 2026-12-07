@@ -15,12 +15,13 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-PROJECT = Path(__file__).resolve().parents[2]
-ROOT = PROJECT / 'backend/data/operations'
-sys.path.insert(0, str(PROJECT / 'backend'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
 from src.db.court_catalog import ACTIVE_COURTS as COURTS
 from src.db.court_catalog import matches_source
 from src.services.period import today
+
+PROJECT = Path(__file__).resolve().parents[2]
+ROOT = PROJECT / 'backend/data/operations'
 
 ENDPOINT = 'https://comunicaapi.pje.jus.br/api/v1/comunicacao'
 

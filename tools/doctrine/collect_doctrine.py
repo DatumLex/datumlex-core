@@ -16,13 +16,14 @@ from urllib.request import urlopen
 
 from pypdf import PdfReader
 
-PROJECT = Path(__file__).resolve().parents[2]
-ROOT = PROJECT / "backend/data/operations/doctrine"
-sys.path.insert(0, str(PROJECT / "backend"))
-sys.path.insert(0, str(PROJECT / "tools/nlp_validation"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/nlp_validation'))
 from datetime import date
 
 from src.services.period import today
+
+PROJECT = Path(__file__).resolve().parents[2]
+ROOT = PROJECT / "backend/data/operations/doctrine"
 
 # Exact publisher landing pages; titles, authors and dates are read from citation metadata.
 RIL_PAGES = [

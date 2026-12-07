@@ -10,10 +10,11 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
+from src.services.period import today
+
 PROJECT = Path(__file__).resolve().parents[2]
 ROOT = PROJECT / "backend/data/operations"
-sys.path.insert(0, str(PROJECT / "backend"))
-from src.services.period import today
 
 
 def request(url, body=None):
