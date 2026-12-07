@@ -1,8 +1,16 @@
 from django.urls import path
 
 from src.accounts import views as accounts
-from src.routes import corpus, excel_report, legal_chat, nlp_dashboard, nlp_evidence, pdf_report, statistics
-from src.routes import research
+from src.routes import (
+    corpus,
+    excel_report,
+    legal_chat,
+    nlp_dashboard,
+    nlp_evidence,
+    pdf_report,
+    research,
+    statistics,
+)
 
 urlpatterns = [
     path("api/research/", research.panel),
