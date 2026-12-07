@@ -1,7 +1,7 @@
 """Report observed collection gaps and select the next focused Pangea query."""
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 from etl_runtime import atomic_json
 

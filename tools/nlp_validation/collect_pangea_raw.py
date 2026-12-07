@@ -3,9 +3,10 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import sys
-from datetime import datetime,timezone
+from datetime import datetime, timezone
+from pathlib import Path
+
 PROJECT=Path(__file__).resolve().parents[2];BACKEND=PROJECT/'backend'
 sys.path.insert(0,str(BACKEND))
 
@@ -23,8 +24,8 @@ def collect_main():
     os.environ.setdefault('DJANGO_SETTINGS_MODULE','config.settings')
     import django;django.setup()
     from src.api.pangea_client import PangeaPublicSearchClient
-    from src.db.court_catalog import ACTIVE_COURTS
     from src.api.pangea_scope import canonical_court, selected_courts
+    from src.db.court_catalog import ACTIVE_COURTS
     courts=selected_courts(args.courts or ACTIVE_COURTS)
     root=BACKEND/'data/operations/pangea-raw';pages=root/'pages';pages.mkdir(parents=True,exist_ok=True)
     from etl_runtime import archive_bytes

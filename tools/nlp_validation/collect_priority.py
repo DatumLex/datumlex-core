@@ -1,6 +1,8 @@
 """Compatibility entry point: doctrine-first collection in the unified ELT flow."""
 import argparse
+
 from elt import main as run_elt
+
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

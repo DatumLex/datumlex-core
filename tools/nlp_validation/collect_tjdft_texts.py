@@ -4,13 +4,13 @@ Official API documentation and public JurisDF request contract:
 https://www.tjdft.jus.br/transparencia/tecnologia-da-informacao-e-comunicacao/dados-abertos/
 """
 import argparse
-from datetime import date
 import hashlib
 import json
-from pathlib import Path
 import shutil
 import sys
 import time
+from datetime import date
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
