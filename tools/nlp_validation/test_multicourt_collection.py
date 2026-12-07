@@ -1,11 +1,13 @@
 import json
-from pathlib import Path
 import tempfile
 import unittest
 from datetime import date
+from pathlib import Path
 from unittest.mock import patch
+
 import collect_ementas
-from collect_multicourt_publications import eligible, civil_text
+from collect_multicourt_publications import civil_text, eligible
+
 
 class MulticourtCollectionTests(unittest.TestCase):
     def test_publication_requires_court_date_type_and_civil_theme(self):

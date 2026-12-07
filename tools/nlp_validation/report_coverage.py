@@ -1,8 +1,8 @@
 """Coverage ledger: acquired content by court/type/year, including missing coverage."""
-from collections import Counter
 import json
-from pathlib import Path
 import sys
+from collections import Counter
+from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[2]
 ROOT = PROJECT / 'backend/data/operations'

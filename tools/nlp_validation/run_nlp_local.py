@@ -1,22 +1,22 @@
 """Process archived STJ texts offline. Never connects to a DB or approves evidence."""
 import argparse
-from collections import Counter
-from datetime import date, datetime
 import json
 import shutil
-from uuid import UUID
-from pathlib import Path
 import subprocess
 import sys
+from collections import Counter
+from datetime import date, datetime
+from pathlib import Path
+from uuid import UUID
 from zoneinfo import ZoneInfo
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ROOT = PROJECT_ROOT / 'backend/data/operations'
 BACKEND = PROJECT_ROOT / 'backend'
 sys.path.insert(0, str(BACKEND))
+from src.db.court_catalog import ACTIVE_COURTS
 from src.nlp.contracts import bytes_hash  # noqa: E402
 from src.services.period import today  # noqa: E402
-from src.db.court_catalog import ACTIVE_COURTS
 
 
 def main():

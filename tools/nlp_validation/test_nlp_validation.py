@@ -1,9 +1,9 @@
 """Synthetic engineering tests, never human validation of judicial content."""
-from copy import deepcopy
 import hashlib
-from pathlib import Path
 import tempfile
 import unittest
+from copy import deepcopy
+from pathlib import Path
 
 import nlp_validation as v
 
