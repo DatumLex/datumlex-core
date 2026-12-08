@@ -6,25 +6,24 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '30 12 * * 1-5'
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 env:
   PYTHONUTF8: '1'
   PYTHON_DOTENV_DISABLED: '1'
-  DJANGO_SECRET_KEY: disposable-ci-key-not-for-deployment
-  DJANGO_DEBUG: 'false'
-  DATAJUD_API_KEY: ''
-  RESEARCH_OPENAI_ENABLED: 'false'
 
 jobs:
-  commit-backend:
-    name: Commit Build (backend)
+  commit-build:
+    name: Commit Build
+    if: ${{ github.event_name != 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -36,58 +35,25 @@ jobs:
           python-version: '3.13'
           cache: pip
           cache-dependency-path: backend/requirements*.txt
-      - run: python -m pip install -r backend/requirements-dev.txt
-      - name: Strict Ruff gate (inherited findings also fail)
-        run: python scripts/ci/lint.py backend
-      - name: CI tooling tests
-        run: python -m unittest discover -s scripts/ci/tests -v
-      - name: Backend unit tests and basic configuration
-        run: python scripts/ci/check.py unit
-
-  commit-frontend:
-    name: Commit Build (frontend)
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - uses: actions/setup-python@v6
+      - name: Dependencies, strict quality, units and fast checks
+        run: python scripts/ci/pipeline.py commit
+      - name: Save first-stage evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
         with:
-          python-version: '3.13'
-      - run: npm ci
-        working-directory: frontend
-      - name: Strict ESLint gate
-        run: python scripts/ci/lint.py frontend
-      - name: Frontend unit tests with native coverage
-        working-directory: frontend
-        run: >-
-          node --experimental-test-coverage
-          --test-coverage-include=src/**/*.js
-          --test-reporter=spec --test-reporter=lcov
-          --test-reporter-destination=stdout
-          --test-reporter-destination=frontend.lcov
-          --test "tests/unit/*.test.mjs"
-      - name: Process monitoring tests
-        run: node --test scripts/ci/tests/process-monitor.test.mjs
-      - run: npm run build
-        working-directory: frontend
-      - uses: actions/upload-artifact@v4
-        with:
-          name: frontend-${{ github.sha }}
-          path: |
-            frontend/frontend.lcov
-            frontend/dist/
+          name: commit-evidence-${{ github.sha }}
+          path: output/ci/pipeline/commit/
+          if-no-files-found: error
           retention-days: 14
 
-  secondary-postgres:
-    name: Secondary Build (PostgreSQL)
-    needs: [commit-backend, commit-frontend]
+  secondary-build:
+    name: Secondary Build (PostgreSQL and frontend)
+    needs: commit-build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
@@ -112,21 +78,31 @@ jobs:
           python-version: '3.13'
           cache: pip
           cache-dependency-path: backend/requirements*.txt
-      - run: python -m pip install -r backend/requirements-dev.txt
-      - name: Migrations, complete regression, ETL and NLP integrity
-        run: python scripts/ci/check.py integration
-      - name: Save test and coverage evidence even after failure
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: commit-evidence-${{ github.sha }}
+          path: output/ci/pipeline/commit/
+      - name: Integration, migrations, ETL/NLP, frontend build and coverage
+        run: python scripts/ci/pipeline.py secondary
+      - name: Save secondary evidence and tested frontend build
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: postgres-evidence-${{ github.sha }}
-          path: output/ci/
+          name: secondary-evidence-${{ github.sha }}
+          path: |
+            output/ci/pipeline/secondary/
+            frontend/dist/
           if-no-files-found: warn
           retention-days: 14
 
   secondary-windows:
     name: Secondary Build (Windows)
-    needs: [commit-backend, commit-frontend]
+    needs: commit-build
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
@@ -138,19 +114,24 @@ jobs:
           python-version: '3.13'
           cache: pip
           cache-dependency-path: backend/requirements*.txt
-      - run: python -m pip install -r backend/requirements-dev.txt
-      - name: Windows scheduler and file locking regressions
-        working-directory: backend
-        run: >-
-          python -m pytest --ds=config.test_settings -q
-          tests/test_extraction_automation.py tests/test_elt_runtime.py
-          tests/test_local_scheduler.py tests/test_stj_documents.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: commit-evidence-${{ github.sha }}
+          path: output/ci/pipeline/commit/
+      - name: Scheduler, collection and file-locking compatibility
+        run: python scripts/ci/pipeline.py windows
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: windows-evidence-${{ github.sha }}
+          path: output/ci/pipeline/windows/
+          retention-days: 14
 
   required-integrity:
-    # Preserve the check contexts already required by main protection.
+    # Keep the contexts already enforced by remote main protection.
     name: ${{ matrix.check }}
-    needs: [commit-backend, commit-frontend, secondary-postgres, secondary-windows]
-    if: ${{ always() }}
+    needs: [commit-build, secondary-build, secondary-windows]
+    if: ${{ always() && github.event_name != 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     strategy:
@@ -172,3 +153,38 @@ jobs:
           if failed:
               raise SystemExit('Required CI stages did not succeed: ' + ', '.join(failed))
           PY
+
+  process-evidence:
+    name: Process evidence (advisory)
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    steps:
+      # Only execute trusted main; never run PR code with this API token.
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Collect allowed-source indicators
+        if: ${{ hashFiles('scripts/ci/process-monitor.mjs') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONITOR_EXCLUDED_PRS: '159,181'
+        run: node scripts/ci/process-monitor.mjs
+      - name: Explain first-publication boundary
+        if: ${{ hashFiles('scripts/ci/process-monitor.mjs') == '' }}
+        run: echo "Monitoring starts after the trusted script reaches main; local assessment evidence is documented separately."
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: process-evidence-${{ github.run_id }}
+          path: output/ci/process.*
+          if-no-files-found: warn
+          retention-days: 30

@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 WORKFLOW = ROOT / ".github/workflows/testes.yml"
-REQUIRED = ("commit-backend", "commit-frontend", "secondary-postgres", "secondary-windows")
+REQUIRED = ("commit-build", "secondary-build", "secondary-windows")
 
 
 class RequiredGateTests(unittest.TestCase):
@@ -44,10 +44,10 @@ class RequiredGateTests(unittest.TestCase):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         gate = workflow.split("  required-integrity:", 1)[1]
         self.assertIn("needs: [" + ", ".join(REQUIRED) + "]", gate)
-        self.assertIn("if: ${{ always() }}", gate)
+        self.assertIn("if: ${{ always() && github.event_name != 'schedule' }}", gate)
         self.assertIn("Test 1 - Reference idempotency", gate)
         self.assertIn("Test 3 - NLP evidence integrity", gate)
-        for secondary in ("secondary-postgres", "secondary-windows"):
+        for secondary in ("secondary-build", "secondary-windows"):
             job = re.search(rf"^  {secondary}:\n(.*?)(?=^  \S|\Z)", workflow, re.S | re.M)[1]
-            self.assertIn("needs: [commit-backend, commit-frontend]", job)
-        self.assertEqual(workflow.count("needs: [commit-backend, commit-frontend]"), 2)
+            self.assertIn("needs: commit-build", job)
+        self.assertEqual(workflow.count("needs: commit-build"), 2)

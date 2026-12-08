@@ -65,3 +65,30 @@ test('API collection paginates reviews and records actual job duration', async (
   assert.equal(result.runs[0].jobs[0].duration_seconds, 120)
   assert.deepEqual(result.completeness, { pulls: true, runs: true })
 })
+
+test('excluded PRs and associated or unattributed PR runs never enter evidence', async () => {
+  const calls = []
+  const api = async path => {
+    calls.push(path)
+    if (path.startsWith('/pulls?')) return [
+      { ...pull, updated_at: now },
+      { number: 81, state: 'open', updated_at: now, head: { sha: 'excluded-head' } },
+    ]
+    if (path === '/pulls/7') return pull
+    if (path.includes('/reviews?')) return []
+    if (path.includes('/actions/workflows/')) return { workflow_runs: [
+      { id: 1, event: 'pull_request', pull_requests: [{ number: 81 }], head_sha: 'other', status: 'completed', conclusion: 'failure' },
+      { id: 2, event: 'pull_request', pull_requests: [], head_sha: 'unknown', status: 'completed', conclusion: 'failure' },
+      { id: 3, event: 'push', pull_requests: [], head_sha: 'excluded-head', status: 'completed', conclusion: 'failure' },
+      { id: 9, event: 'push', pull_requests: [], head_sha: 'allowed', status: 'completed', conclusion: 'success' },
+    ] }
+    if (path.includes('/actions/runs/9/jobs')) return { total_count: 0, jobs: [] }
+    throw new Error('Excluded source must not be fetched: ' + path)
+  }
+  const report = await collect(api, '2026-12-01T00:00:00Z', now, { excludedPRs: [81] })
+  assert.deepEqual(report.pulls.map(value => value.number), [7])
+  assert.deepEqual(report.runs.map(value => value.id), [9])
+  assert.equal(report.omitted_run_count, 3)
+  assert.equal(report.metrics.ci_failure_rate, 0)
+  assert.equal(calls.some(path => path.startsWith('/pulls/81')), false)
+})

@@ -11,7 +11,7 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
 BACKEND = ROOT / "backend"
-OUTPUT = ROOT / "output" / "ci"
+OUTPUT = Path(os.environ.get("CI_OUTPUT_DIR", ROOT / "output" / "ci"))
 UNIT_TESTS = [
     "tests/test_analytical_context.py",
     "tests/test_annotation_contract.py",
@@ -49,7 +49,7 @@ def isolated_environment(stage):
     return env
 
 
-def run(stage):
+def run(stage, extra_unit_tests=()):
     OUTPUT.mkdir(parents=True, exist_ok=True)
     env = isolated_environment(stage)
     started = time.monotonic()
@@ -65,7 +65,8 @@ def run(stage):
 
     status = command("manage.py", "check", "--settings=" + env["DJANGO_SETTINGS_MODULE"])
     if not status and stage == "unit":
-        status = command("-m", "pytest", "--ds=config.test_settings", "-q", *UNIT_TESTS,
+        status = command("-m", "pytest", "-c", str(BACKEND / "pyproject.toml"),
+                         "--ds=config.test_settings", "-q", *UNIT_TESTS, *extra_unit_tests,
                          "--junitxml=" + str(OUTPUT / "unit.xml"))
     elif not status:
         status = command("manage.py", "makemigrations", "--check", "--dry-run", "--settings=config.ci_settings")
@@ -99,4 +100,9 @@ def run(stage):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["unit", "integration"])
-    sys.exit(run(parser.parse_args().stage))
+    parser.add_argument("--extra-unit-test", action="append", default=[],
+                        help="External local fault fixture; never supplied by the Actions workflow")
+    args = parser.parse_args()
+    if args.extra_unit_test and args.stage != "unit":
+        parser.error("Extra unit fixtures apply only to the unit stage")
+    sys.exit(run(args.stage, args.extra_unit_test))

@@ -82,13 +82,19 @@ export function summarize(pulls, runs) {
   }
 }
 
-export async function collect(api, since, now) {
+export async function collect(api, since, now, options = {}) {
+  const excluded = new Set(options.excludedPRs || [])
+  const excludedShas = new Set()
   const pulls = []
   let pullsComplete = false
   // Explicit bounds and a completeness flag prevent a partial sample being called a full audit.
   for (let page = 1; page <= 10; page++) {
     const batch = await api(`/pulls?state=all&base=main&sort=updated&direction=desc&per_page=100&page=${page}`)
     for (const item of batch) {
+      if (excluded.has(item.number)) {
+        for (const sha of [item.head?.sha, item.merge_commit_sha]) if (sha) excludedShas.add(sha)
+        continue
+      }
       if (item.state !== 'open' && Date.parse(item.updated_at) < Date.parse(since)) continue
       const pull = await api(`/pulls/${item.number}`)
       const reviews = []
@@ -105,10 +111,17 @@ export async function collect(api, since, now) {
     }
   }
   const runs = []
+  let omittedRuns = 0
   let runsComplete = false
   for (let page = 1; page <= 10; page++) {
     const batch = await api(`/actions/workflows/testes.yml/runs?per_page=100&page=${page}&created=${encodeURIComponent('>=' + since.slice(0, 10))}`)
     for (const run of batch.workflow_runs) {
+      const associations = run.pull_requests || []
+      if (associations.some(pull => excluded.has(pull.number)) || excludedShas.has(run.head_sha)
+          || (run.event === 'pull_request' && associations.length === 0 && excluded.size)) {
+        omittedRuns++
+        continue
+      }
       const jobs = await api(`/actions/runs/${run.id}/jobs?per_page=100&filter=latest`)
       runs.push({ id: run.id, event: run.event, sha: run.head_sha, status: run.status,
         conclusion: run.conclusion, created_at: run.created_at, started_at: run.run_started_at,
@@ -122,10 +135,12 @@ export async function collect(api, since, now) {
     if (batch.workflow_runs.length < 100) { runsComplete = true; break }
   }
   const cohort = pulls.filter(pull => pull.merged_at && pull.merged_at >= since)
-  return { collected_at: now, since, completeness: { pulls: pullsComplete, runs: runsComplete },
+  return { collected_at: now, since, excluded_pull_requests: [...excluded], omitted_run_count: omittedRuns,
+    completeness: { pulls: pullsComplete, runs: runsComplete },
     metrics: summarize([...cohort, ...pulls.filter(pull => pull.state === 'open')], runs), pulls, runs,
     limitations: ['Read-only GitHub evidence; no external reviews or PO acceptance inferred.',
       'Review states are current snapshots and can change after merge; they do not prove policy compliance at merge time.',
+      'Excluded PRs and associated runs are omitted before aggregation; unassociated PR runs are omitted when exclusions apply.',
       'Age uses UTC weekdays, excluding weekends but not local holidays.',
       'Unknown mergeability remains unknown; approval counts do not replace branch protection.',
       'Historical comparisons use explicit date cohorts, not retrospective sprint attribution.',
@@ -146,7 +161,11 @@ async function main() {
     if (!response.ok) throw new Error(`GitHub API ${response.status} for ${path}`)
     return response.json()
   }
-  const report = await collect(api, since, now)
+  const excludedPRs = (process.env.MONITOR_EXCLUDED_PRS || '').split(',').filter(Boolean).map(value => {
+    if (!/^[1-9][0-9]*$/.test(value)) throw new Error('Invalid excluded PR number')
+    return Number(value)
+  })
+  const report = await collect(api, since, now, { excludedPRs })
   await mkdir('output/ci', { recursive: true })
   await writeFile('output/ci/process.json', JSON.stringify(report, null, 2) + '\n')
   const summary = ['# Integration process evidence', `Collected: ${now}`, `Window starts: ${since}`, '',
