@@ -12,7 +12,7 @@ The required check names remain stable:
 - `Test 1 - Reference idempotency`
 - `Test 3 - NLP evidence integrity`
 
-Both now aggregate the backend/frontend Commit Builds and PostgreSQL/Windows
+Both now aggregate the single Commit Build and PostgreSQL/frontend and Windows
 Secondary Builds. They run with `always()` and fail unless every mandatory
 prerequisite succeeds, including when a prerequisite is skipped or cancelled.
 The tests execute in those stages instead of duplicate independent workflows.

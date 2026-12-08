@@ -1,3 +1,5 @@
+> Historical December 6 validation. Current workflow and evidence: [December 8 report](SPRINT-4-CI-2026-12-08.md). The statements below describe the earlier source/layout only.
+
 # CI implementation: technical validation report
 
 ## Authorized quality remediation — final local results

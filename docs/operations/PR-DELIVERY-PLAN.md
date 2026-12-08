@@ -1,5 +1,12 @@
 # Independent quality, CI and conditional CD deliveries
 
+December 8 revision: the separation/provenance below remains valid for its dated
+snapshot. New CI-only work consolidates the first stage and workflow, moves the
+frontend build to Secondary Build, checks dependency compatibility, filters process
+evidence and executes a real local failure demonstration. Current runtime equality
+with the older combined snapshot is therefore not claimed. See
+[the current report](SPRINT-4-CI-2026-12-08.md) for validation and limitations.
+
 Status: two local branches and two prepared PR packets; **no remote PRs exist**.
 No push, merge, deployment, task transition or remote configuration change occurred.
 Internal customer: the DatumLex development team, using new Sprint 4 task evidence.

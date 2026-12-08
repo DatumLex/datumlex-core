@@ -1,0 +1,401 @@
+{
+  "date": "2026-12-08",
+  "source_sha": "8c72dd56a812ff741dfda19fded1f61686601f21",
+  "local_execution_only": true,
+  "local_runtime": {
+    "os": "Windows",
+    "python": "3.12",
+    "node": "22",
+    "postgresql": "17"
+  },
+  "hosted_runtime_pending": {
+    "python": "3.13",
+    "node": "24",
+    "linux": true
+  },
+  "valid_stages": [
+    {
+      "stage": "commit",
+      "sha": "8c72dd56a812ff741dfda19fded1f61686601f21",
+      "exit_code": 0,
+      "duration_seconds": 107.36
+    },
+    {
+      "stage": "secondary",
+      "sha": "8c72dd56a812ff741dfda19fded1f61686601f21",
+      "exit_code": 0,
+      "duration_seconds": 309.141
+    },
+    {
+      "stage": "windows",
+      "sha": "8c72dd56a812ff741dfda19fded1f61686601f21",
+      "exit_code": 0,
+      "duration_seconds": 10.688
+    }
+  ],
+  "fault_demonstration": {
+    "fault": {
+      "type": "real_failing_unit_assertion",
+      "sha256": "71acf1a6ac6d775c764dbd4f0e6a8ea6bdfffb72e4b0663de76db4be09c9a058"
+    },
+    "commit_exit_code": 1,
+    "duration_seconds": 78.64,
+    "secondary": [
+      {
+        "stage": "secondary",
+        "status": "blocked",
+        "reason": "Commit Build failed",
+        "executed": false
+      },
+      {
+        "stage": "windows",
+        "status": "blocked",
+        "reason": "Commit Build failed",
+        "executed": false
+      }
+    ],
+    "temporary_fixture_removed": true,
+    "secondary_output_directories_absent": true
+  },
+  "tests": {
+    "backend_units": {
+      "tests": 84,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "postgresql": {
+      "tests": 291,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "windows": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "controlled_unit_failure": {
+      "tests": 85,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ci_tooling": {
+      "passed": 19
+    },
+    "monitor": {
+      "passed": 8
+    },
+    "frontend_utilities": {
+      "passed": 10
+    },
+    "tools": {
+      "passed": 24
+    }
+  },
+  "coverage": {
+    "sha": "8c72dd56a812ff741dfda19fded1f61686601f21",
+    "backend": {
+      "lines-covered": "3968",
+      "lines-valid": "4602",
+      "branches-covered": "1078",
+      "branches-valid": "1434"
+    },
+    "frontend_node_utilities": {
+      "LF": 32,
+      "LH": 32,
+      "BRF": 28,
+      "BRH": 28
+    },
+    "limitations": [
+      "Frontend coverage measures exercised Node utility modules, not React/browser flows.",
+      "Synthetic engineering fixtures do not establish real-corpus legal quality."
+    ]
+  },
+  "backend_component_coverage": {
+    "src": {
+      "line_percent": 100.0,
+      "branch_percent": 100.0
+    },
+    "src.accounts": {
+      "line_percent": 97.06,
+      "branch_percent": 90.0
+    },
+    "src.accounts.management": {
+      "line_percent": 100.0,
+      "branch_percent": 100.0
+    },
+    "src.accounts.management.commands": {
+      "line_percent": 0.0,
+      "branch_percent": 100.0
+    },
+    "src.api": {
+      "line_percent": 70.44,
+      "branch_percent": 53.23
+    },
+    "src.db": {
+      "line_percent": 99.76,
+      "branch_percent": 75.0
+    },
+    "src.db.management": {
+      "line_percent": 100.0,
+      "branch_percent": 100.0
+    },
+    "src.db.management.commands": {
+      "line_percent": 74.86,
+      "branch_percent": 64.34
+    },
+    "src.etl": {
+      "line_percent": 91.82,
+      "branch_percent": 78.57
+    },
+    "src.nlp": {
+      "line_percent": 72.87,
+      "branch_percent": 66.96
+    },
+    "src.routes": {
+      "line_percent": 92.06,
+      "branch_percent": 75.42
+    },
+    "src.services": {
+      "line_percent": 91.41,
+      "branch_percent": 82.48
+    }
+  },
+  "process": {
+    "collected_at": "2026-12-08T22:30:27.575Z",
+    "since": "2026-08-30T22:30:27.582Z",
+    "metrics": {
+      "merged_prs": 43,
+      "open_prs": 3,
+      "pr_duration_hours": {
+        "median": 0.4216666666666667,
+        "p90": 46.69916666666666
+      },
+      "pr_size_lines": {
+        "median": 781,
+        "p90": 2891
+      },
+      "merges_without_recorded_approval": 33,
+      "integration_conflicts": 0,
+      "completed_ci_runs": 12,
+      "ci_failure_rate": 0.08333333333333333,
+      "merges_by_utc_day": {
+        "2026-11-19": {
+          "merges": 1,
+          "authors": [
+            "EdWilsonsj"
+          ]
+        },
+        "2026-11-08": {
+          "merges": 2,
+          "authors": [
+            "Bima0195"
+          ]
+        },
+        "2026-10-24": {
+          "merges": 3,
+          "authors": [
+            "ThiagoChaves13",
+            "JohnatanCoelho"
+          ]
+        },
+        "2026-11-18": {
+          "merges": 1,
+          "authors": [
+            "JohnatanCoelho"
+          ]
+        },
+        "2026-11-17": {
+          "merges": 2,
+          "authors": [
+            "ThiagoChaves13",
+            "JohnatanCoelho"
+          ]
+        },
+        "2026-11-16": {
+          "merges": 1,
+          "authors": [
+            "Bima0195"
+          ]
+        },
+        "2026-11-15": {
+          "merges": 1,
+          "authors": [
+            "Bima0195"
+          ]
+        },
+        "2026-11-13": {
+          "merges": 2,
+          "authors": [
+            "Bima0195",
+            "JohnatanCoelho"
+          ]
+        },
+        "2026-11-12": {
+          "merges": 2,
+          "authors": [
+            "JohnatanCoelho"
+          ]
+        },
+        "2026-11-10": {
+          "merges": 2,
+          "authors": [
+            "JohnatanCoelho",
+            "Bima0195"
+          ]
+        },
+        "2026-10-26": {
+          "merges": 3,
+          "authors": [
+            "Bima0195"
+          ]
+        },
+        "2026-10-25": {
+          "merges": 3,
+          "authors": [
+            "Bima0195"
+          ]
+        },
+        "2026-10-22": {
+          "merges": 3,
+          "authors": [
+            "Bima0195"
+          ]
+        },
+        "2026-10-20": {
+          "merges": 2,
+          "authors": [
+            "ThiagoChaves13",
+            "JohnatanCoelho"
+          ]
+        },
+        "2026-10-19": {
+          "merges": 1,
+          "authors": [
+            "Bima0195"
+          ]
+        },
+        "2026-09-28": {
+          "merges": 1,
+          "authors": [
+            "pedromattos11"
+          ]
+        },
+        "2026-09-27": {
+          "merges": 3,
+          "authors": [
+            "dievit",
+            "ThiagoChaves13"
+          ]
+        },
+        "2026-09-25": {
+          "merges": 1,
+          "authors": [
+            "ThiagoChaves13"
+          ]
+        },
+        "2026-09-23": {
+          "merges": 1,
+          "authors": [
+            "JohnatanCoelho"
+          ]
+        },
+        "2026-09-22": {
+          "merges": 3,
+          "authors": [
+            "ThiagoChaves13"
+          ]
+        },
+        "2026-09-17": {
+          "merges": 1,
+          "authors": [
+            "Bima0195"
+          ]
+        },
+        "2026-09-12": {
+          "merges": 1,
+          "authors": [
+            "pedromattos11"
+          ]
+        },
+        "2026-10-14": {
+          "merges": 1,
+          "authors": [
+            "EdWilsonsj"
+          ]
+        },
+        "2026-09-15": {
+          "merges": 1,
+          "authors": [
+            "pedromattos11"
+          ]
+        },
+        "2026-09-11": {
+          "merges": 1,
+          "authors": [
+            "Bima0195"
+          ]
+        }
+      }
+    },
+    "completeness": {
+      "pulls": true,
+      "runs": true
+    },
+    "omitted_run_count": 6,
+    "exclusion_policy_applied": true
+  },
+  "main_protection": {
+    "enforce_admins": true,
+    "required_conversation_resolution": false,
+    "required_pull_request_reviews": {
+      "dismiss_stale_reviews": true,
+      "require_code_owner_reviews": false,
+      "require_last_push_approval": false,
+      "required_approving_review_count": 1,
+      "url": "https://api.github.com/repos/DatumLex/datumlex-core/branches/main/protection/required_pull_request_reviews"
+    },
+    "required_status_checks": {
+      "checks": [
+        {
+          "app_id": 15368,
+          "context": "Test 1 - Reference idempotency"
+        },
+        {
+          "app_id": 15368,
+          "context": "Test 3 - NLP evidence integrity"
+        }
+      ],
+      "contexts": [
+        "Test 1 - Reference idempotency",
+        "Test 3 - NLP evidence integrity"
+      ],
+      "contexts_url": "https://api.github.com/repos/DatumLex/datumlex-core/branches/main/protection/required_status_checks/contexts",
+      "strict": true,
+      "url": "https://api.github.com/repos/DatumLex/datumlex-core/branches/main/protection/required_status_checks"
+    }
+  },
+  "artifact_sha256": {
+    "dec08-valid/pipeline.json": "41fb6e34f9f58aa325755945f8a47ec526e7ff196a9511c45d98a167694768b6",
+    "dec08-valid/commit/commit.json": "da8c8b339e5a28ce3b1e1b61ec2c2adbe1c6010b7df12133cb994991410b7d3a",
+    "dec08-valid/commit/unit.xml": "4a31df21e86abf6f5b5e4b16c652bdbd9238d336f5d89e1b75f8634806e26605",
+    "dec08-valid/secondary/secondary.json": "aaa22086146abadcd4a4198f27bc5a628c57d46dd1568d5949160a01034931ea",
+    "dec08-valid/secondary/integration.xml": "5cf1a611520e099919a84386a60470b32fee856e2c9af734c26c72b86f96a105",
+    "dec08-valid/secondary/coverage.xml": "d5fa3a5fc2270e430aa91f90a752cb082799df9e72a35ba93880b03e77e2273f",
+    "dec08-valid/secondary/coverage-summary.json": "2c77139cd0494e943090120b345f5990b805e773b11eeeb2cc7a886ed65c6fd6",
+    "dec08-valid/windows/windows.json": "e3df0b730dfefeb0b91e5c18f317230620671a5cac9fb3caa6c33bf398089501",
+    "dec08-valid/windows/windows.xml": "38be4d4411290f412e2685856ff88a8f0089290a7ec9f91ace9e16a65c1d524b",
+    "dec08-failure/pipeline.json": "39f42ff918c2257d7a4c5c5f1a3af0b8880a21aedccf8d86ee4c74ecbd6ac221",
+    "dec08-failure/commit/unit.xml": "59013a650570ad6244d948484b560ad95890019e8d8a41312f63c3d0a9a7b3f7",
+    "dec08-failure/commit/commands.log": "f38159d255de36b7a64db855c3c74d403256116eaccd03d04b1a9fd2366f00f6",
+    "process.json": "7b39d63fdf9de95496ca556385860495ab425ac4d1ac8589732a9e25801fc523",
+    "dec08-before/main-ruff.json": "bc83f5b8560438061edee26554aa6b79fb566ef4c76536f5ec64ac957207f87c",
+    "dec08-before/main-protection.json": "a1218765928ac06f4f1eec5ab9eec83c50d35a414538f057aa728c594e6658c8"
+  },
+  "runtime_tree_unchanged_after_validation": true,
+  "provenance_note": "Runtime/workflows match tested source. Only documentation changed during/after the run; integration working_tree_dirty records that documentation work. Unit run began clean.",
+  "remote_writes_performed": false
+}
