@@ -36,6 +36,7 @@ def stage_commands(stage, output, probe=None):
                 ([python, "scripts/ci/lint.py", "backend"], ROOT),
                 ([python, "scripts/ci/lint.py", "frontend"], ROOT),
                 ([python, "-m", "unittest", "discover", "-s", "scripts/ci/tests", "-v"], ROOT),
+                ([python, "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_sla_monitor.py", "-v"], ROOT),
                 (["node", "--test", "scripts/ci/tests/process-monitor.test.mjs"], ROOT),
                 (unit, ROOT),
                 (["node", "--experimental-test-coverage", "--test-coverage-include=src/**/*.js",

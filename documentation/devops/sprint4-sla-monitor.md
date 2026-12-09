@@ -1,7 +1,8 @@
 # Sprint 4 task SLA monitor
 
 Date: December 8, 2026, America/Sao_Paulo. Status: implemented and validated locally
-on feat/sprint4-sla-monitor. Not pushed, merged, scheduled or activated remotely.
+on feat/sprint4-sla-monitor, updated onto the current main for authorized publication.
+The hourly monitor is not merged, scheduled or activated remotely.
 No changes were made to PRs 215/216, main, deployment providers or production data.
 
 ## Verified access and scope
@@ -61,6 +62,11 @@ without corresponding observations are not reconstructed from unrelated timestam
   atomic checkpoints, sanitized failure reports and dry-run CLI.
 - scripts/tests/test_sla_monitor.py: synthetic API, real JSON/ZIP checkpoint tests,
   failure injection, timing boundaries, transition and deduplication tests.
+- scripts/ci/pipeline.py: runs the SLA regression suite in Commit Build for this PR
+  and future changes, before mandatory secondary jobs.
+- scripts/ci/tests/test_pipeline_stages.py: distinguishes the single build workflow
+  from the explicitly requested operational SLA workflow. The latter cannot gain
+  push/PR triggers or duplicate Commit/Secondary Build jobs through this contract.
 - .github/workflows/sla-monitor.yml: hourly cron at minute 17, manual dry-run and
   initialization inputs, serialized runs and artifact persistence.
 - .gitignore: runtime output/sla state/reports excluded from source control.
@@ -171,7 +177,9 @@ read-only observations, distinct from the synthetic overdue test fixtures.
 ## Activation checklist and limitations
 
 1. Control the known automatic-deploy risks before any branch publication. The
-   branch remains local; nothing in this task changes PRs 215/216 or their branches.
+   user has subsequently authorized pushing this feature and opening its PR. This
+   does not certify the unresolved external deployment hold or activate the monitor.
+   Nothing in this task edits PRs 215/216 or their branches.
 2. Configure SLA_PROJECTS_TOKEN with approved minimum read access and expiry/rotation.
 3. Review/publish the feature separately and follow the existing main approvals and
    protection. Do not bypass them or enable the workflow on an unreviewed ref.
