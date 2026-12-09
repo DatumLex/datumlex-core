@@ -1,0 +1,451 @@
+{
+  "date_local": "2026-12-08",
+  "branch": "feat/sprint4-sla-monitor",
+  "published": false,
+  "actor": "Bima0195",
+  "project": {
+    "number": 1,
+    "title": "Product Backlog",
+    "id": "PVT_kwDOEzCF4s4BiZg5",
+    "viewer_can_update": true,
+    "read_queries_succeeded": true
+  },
+  "scope": [
+    209,
+    210,
+    211,
+    212,
+    213,
+    214
+  ],
+  "validation": {
+    "unit_tests_passed": 27,
+    "unit_tests_failed": 0,
+    "ruff_new_python_files_exit": 0,
+    "actionlint_new_workflow_exit": 0,
+    "unit_coverage": {
+      "covered_lines": 243,
+      "num_statements": 309,
+      "percent_covered": 74.94356659142213,
+      "percent_covered_display": "75",
+      "missing_lines": 66,
+      "excluded_lines": 0,
+      "percent_statements_covered": 78.64077669902913,
+      "percent_statements_covered_display": "79",
+      "num_branches": 134,
+      "num_partial_branches": 27,
+      "covered_branches": 89,
+      "missing_branches": 45,
+      "percent_branches_covered": 66.41791044776119,
+      "percent_branches_covered_display": "66"
+    },
+    "live_dry_run_success": true,
+    "persistent_live_state_created": false
+  },
+  "live_observation": {
+    "observed_at": "2026-12-09T01:24:03.242471Z",
+    "repository": "DatumLex/datumlex-core",
+    "project": "PVT_kwDOEzCF4s4BiZg5",
+    "dry_run": true,
+    "tasks": [
+      {
+        "number": 209,
+        "status": "Backlog",
+        "assignees": [
+          "pedromattos11"
+        ],
+        "active": {
+          "id": "PVTISC_lADOUNl1Hs8AAAABlZG0V88AAAAI6afHqg",
+          "at": "2026-12-05T00:41:46Z",
+          "status": "Backlog",
+          "previous_status": "",
+          "source": "project_status_event",
+          "ended_at": null,
+          "seconds": 348137.242471
+        },
+        "intervals": [
+          {
+            "id": "PVTISC_lADOUNl1Hs8AAAABlZG0V88AAAAI6afHqg",
+            "at": "2026-12-05T00:41:46Z",
+            "status": "Backlog",
+            "previous_status": "",
+            "source": "project_status_event",
+            "ended_at": null,
+            "seconds": 348137.242471
+          }
+        ],
+        "episode": "98f3ca77fc6b664e4fc34a90f56b3d5413331447f35435c0da4b44d59b8009ed",
+        "overdue": false,
+        "time_provenance": "project_status_event",
+        "status_version": "2026-12-05T00:41:46Z",
+        "item_id": "PVTI_lADOEzCF4s4BiZg5zhOmXqc",
+        "limitation": null
+      },
+      {
+        "number": 210,
+        "status": "Backlog",
+        "assignees": [],
+        "active": {
+          "id": "PVTISC_lADOUNl1Hs8AAAABmL5Nfs8AAAAI-ZjA2g",
+          "at": "2026-12-07T22:30:32Z",
+          "status": "Backlog",
+          "previous_status": "",
+          "source": "project_status_event",
+          "ended_at": null,
+          "seconds": 96811.242471
+        },
+        "intervals": [
+          {
+            "id": "PVTISC_lADOUNl1Hs8AAAABmL5Nfs8AAAAI-ZjA2g",
+            "at": "2026-12-07T22:30:32Z",
+            "status": "Backlog",
+            "previous_status": "",
+            "source": "project_status_event",
+            "ended_at": null,
+            "seconds": 96811.242471
+          }
+        ],
+        "episode": "1df509af889901e32aca97f834d019c9e9b72472f4b2aa5d40ca7ec56feeef8e",
+        "overdue": false,
+        "time_provenance": "project_status_event",
+        "status_version": "2026-12-07T22:30:31Z",
+        "item_id": "PVTI_lADOEzCF4s4BiZg5zhPUZEE",
+        "limitation": null
+      },
+      {
+        "number": 211,
+        "status": "Backlog",
+        "assignees": [],
+        "active": {
+          "id": "PVTISC_lADOUNl1Hs8AAAABmL6SM88AAAAI-ZpIrA",
+          "at": "2026-12-07T22:31:40Z",
+          "status": "Backlog",
+          "previous_status": "",
+          "source": "project_status_event",
+          "ended_at": null,
+          "seconds": 96743.242471
+        },
+        "intervals": [
+          {
+            "id": "PVTISC_lADOUNl1Hs8AAAABmL6SM88AAAAI-ZpIrA",
+            "at": "2026-12-07T22:31:40Z",
+            "status": "Backlog",
+            "previous_status": "",
+            "source": "project_status_event",
+            "ended_at": null,
+            "seconds": 96743.242471
+          }
+        ],
+        "episode": "044e80b966ee4a823c011a0b2ef05a527b2904372e403dfa18f2acdac18146db",
+        "overdue": false,
+        "time_provenance": "project_status_event",
+        "status_version": "2026-12-07T22:31:40Z",
+        "item_id": "PVTI_lADOEzCF4s4BiZg5zhPUaAw",
+        "limitation": null
+      },
+      {
+        "number": 212,
+        "status": "Backlog",
+        "assignees": [],
+        "active": {
+          "id": "PVTISC_lADOUNl1Hs8AAAABmL6p2c8AAAAI-ZrOBQ",
+          "at": "2026-12-07T22:32:03Z",
+          "status": "Backlog",
+          "previous_status": "",
+          "source": "project_status_event",
+          "ended_at": null,
+          "seconds": 96720.242471
+        },
+        "intervals": [
+          {
+            "id": "PVTISC_lADOUNl1Hs8AAAABmL6p2c8AAAAI-ZrOBQ",
+            "at": "2026-12-07T22:32:03Z",
+            "status": "Backlog",
+            "previous_status": "",
+            "source": "project_status_event",
+            "ended_at": null,
+            "seconds": 96720.242471
+          }
+        ],
+        "episode": "229071363519e52c7704ff152f1cd27362634b114cc8f03b3ca44ff37d0daee6",
+        "overdue": false,
+        "time_provenance": "project_status_event",
+        "status_version": "2026-12-07T22:32:03Z",
+        "item_id": "PVTI_lADOEzCF4s4BiZg5zhPUaTw",
+        "limitation": null
+      },
+      {
+        "number": 213,
+        "status": "Backlog",
+        "assignees": [],
+        "active": {
+          "id": "PVTISC_lADOUNl1Hs8AAAABmL633c8AAAAI-Zsh4g",
+          "at": "2026-12-07T22:32:18Z",
+          "status": "Backlog",
+          "previous_status": "",
+          "source": "project_status_event",
+          "ended_at": null,
+          "seconds": 96705.242471
+        },
+        "intervals": [
+          {
+            "id": "PVTISC_lADOUNl1Hs8AAAABmL633c8AAAAI-Zsh4g",
+            "at": "2026-12-07T22:32:18Z",
+            "status": "Backlog",
+            "previous_status": "",
+            "source": "project_status_event",
+            "ended_at": null,
+            "seconds": 96705.242471
+          }
+        ],
+        "episode": "532299580471672c0bca8ac6feb60c37cb3190d83b5f649d614ccb88ab26c5d2",
+        "overdue": false,
+        "time_provenance": "project_status_event",
+        "status_version": "2026-12-07T22:32:18Z",
+        "item_id": "PVTI_lADOEzCF4s4BiZg5zhPUafU",
+        "limitation": null
+      },
+      {
+        "number": 214,
+        "status": "Backlog",
+        "assignees": [],
+        "active": {
+          "id": "PVTISC_lADOUNl1Hs8AAAABmL67Y88AAAAI-Zsztw",
+          "at": "2026-12-07T22:32:21Z",
+          "status": "Backlog",
+          "previous_status": "",
+          "source": "project_status_event",
+          "ended_at": null,
+          "seconds": 96702.242471
+        },
+        "intervals": [
+          {
+            "id": "PVTISC_lADOUNl1Hs8AAAABmL67Y88AAAAI-Zsztw",
+            "at": "2026-12-07T22:32:21Z",
+            "status": "Backlog",
+            "previous_status": "",
+            "source": "project_status_event",
+            "ended_at": null,
+            "seconds": 96702.242471
+          }
+        ],
+        "episode": "9461108ce3d7127c33b94c7fc64279a6615d7a00f93a4acf33d4b4fb75f4ba1d",
+        "overdue": false,
+        "time_provenance": "project_status_event",
+        "status_version": "2026-12-07T22:32:20Z",
+        "item_id": "PVTI_lADOEzCF4s4BiZg5zhPUaiw",
+        "limitation": null
+      }
+    ],
+    "metrics": {
+      "stage_time": {
+        "Backlog": {
+          "seconds": 831819.4548259999,
+          "completed_intervals": 0
+        }
+      },
+      "completed_in_progress_intervals": 0,
+      "completed_within_sla": 0,
+      "completed_breached_sla": 0,
+      "completed_compliance_rate": null,
+      "active_overdue": 0,
+      "overdue_without_assignee": 0
+    },
+    "notifications_planned": [],
+    "notifications_posted": [],
+    "limitations": [
+      "First observations are lower bounds; unobserved transitions without API events cannot be reconstructed.",
+      "Stage totals cover known intervals only; initial prior-stage time is unknown.",
+      "Artifact retention and scheduler delays limit persistence and detection latency."
+    ],
+    "project_metadata": {
+      "id": "PVT_kwDOEzCF4s4BiZg5",
+      "title": "Product Backlog",
+      "fields": {
+        "Title": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuSk",
+          "name": "Title"
+        },
+        "Assignees": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuSo",
+          "name": "Assignees"
+        },
+        "Status": {
+          "id": "PVTSSF_lADOEzCF4s4BiZg5zhhRuSs",
+          "name": "Status",
+          "options": [
+            {
+              "id": "f75ad846",
+              "name": "Backlog"
+            },
+            {
+              "id": "e18bf179",
+              "name": "Ready"
+            },
+            {
+              "id": "47fc9ee4",
+              "name": "In progress"
+            },
+            {
+              "id": "aba860b9",
+              "name": "In review"
+            },
+            {
+              "id": "98236657",
+              "name": "Done"
+            }
+          ]
+        },
+        "Labels": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuSw",
+          "name": "Labels"
+        },
+        "Linked pull requests": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuS0",
+          "name": "Linked pull requests"
+        },
+        "Milestone": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuS4",
+          "name": "Milestone"
+        },
+        "Repository": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuS8",
+          "name": "Repository"
+        },
+        "Reviewers": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuTE",
+          "name": "Reviewers"
+        },
+        "Parent issue": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuTI",
+          "name": "Parent issue"
+        },
+        "Sub-issues progress": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuTM",
+          "name": "Sub-issues progress"
+        },
+        "Created": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuTQ",
+          "name": "Created"
+        },
+        "Updated": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuTU",
+          "name": "Updated"
+        },
+        "Closed": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRuTY",
+          "name": "Closed"
+        },
+        "Size": {
+          "id": "PVTSSF_lADOEzCF4s4BiZg5zhhRu9Y",
+          "name": "Size",
+          "options": [
+            {
+              "id": "911790be",
+              "name": "XS"
+            },
+            {
+              "id": "b277fb01",
+              "name": "S"
+            },
+            {
+              "id": "86db8eb3",
+              "name": "M"
+            },
+            {
+              "id": "853c8207",
+              "name": "L"
+            },
+            {
+              "id": "2d0801e2",
+              "name": "XL"
+            }
+          ]
+        },
+        "Estimate": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhhRu9c",
+          "name": "Estimate"
+        },
+        "Start": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhiD5Go",
+          "name": "Start"
+        },
+        "End": {
+          "id": "PVTF_lADOEzCF4s4BiZg5zhiD6Wc",
+          "name": "End"
+        },
+        "Sprint": {
+          "id": "PVTSSF_lADOEzCF4s4BiZg5zhiM7wI",
+          "name": "Sprint",
+          "options": [
+            {
+              "id": "246fbec4",
+              "name": "Sprint 1"
+            },
+            {
+              "id": "ac607efa",
+              "name": "Sprint 2"
+            },
+            {
+              "id": "c194c474",
+              "name": "Sprint 3"
+            },
+            {
+              "id": "662c335e",
+              "name": "Sprint 4"
+            }
+          ]
+        },
+        "Priority": {
+          "id": "PVTSSF_lADOEzCF4s4BiZg5zhiM72g",
+          "name": "Priority",
+          "options": [
+            {
+              "id": "2226cb36",
+              "name": "Must Have"
+            },
+            {
+              "id": "4e2ce0cc",
+              "name": "Should Have"
+            },
+            {
+              "id": "774d33dc",
+              "name": "Could Have"
+            },
+            {
+              "id": "b3290343",
+              "name": "Won't Have this time"
+            }
+          ]
+        }
+      },
+      "viewer_can_update": true
+    },
+    "prior_state_available": false
+  },
+  "activation": {
+    "active": false,
+    "SLA_PROJECTS_TOKEN_available_at_repository_or_inherited_org_level": false,
+    "missing_access": "Workflow requires a separate credential with organization Projects read access; repository GITHUB_TOKEN is insufficient.",
+    "runtime_repository_permissions": [
+      "contents:read",
+      "actions:read",
+      "issues:write"
+    ],
+    "state_storage": "Cumulative trusted-main Actions artifacts, requested retention 90 days; no repository state commits"
+  },
+  "remote_mutations_performed": [],
+  "pr215_or216_modified": false,
+  "production_database_accessed": false,
+  "limits": [
+    "No hosted run or artifact persistence round trip executed.",
+    "No real issue comment sent.",
+    "The initial live dry-run failed on an unrelated Iteration union field; parser fixed and regression tested.",
+    "Synthetic failure/overdue cases are distinct from live Backlog observations."
+  ],
+  "source_sha256": {
+    "scripts/sla_monitor.py": "0b056a70e453525a256bbe64ff5bd08ea7da7fc4b55d6b1413b0ead2c9a277b3",
+    "scripts/tests/test_sla_monitor.py": "3ede6ac935f7697bd6a3dbb4ab8d0efb9526204bcf36facc3443b5fdb34d2d88",
+    ".github/workflows/sla-monitor.yml": "0ace690f433eb67da859b9e16ced6234c58c44da053911e9bacb687e559d8c4e"
+  }
+}

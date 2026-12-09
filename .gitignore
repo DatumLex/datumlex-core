@@ -15,3 +15,6 @@ __pycache__/
 /output/coverage/
 /output/ci/
 /frontend/frontend.lcov
+
+# SLA monitor state and reports are runtime artifacts
+/output/sla/
