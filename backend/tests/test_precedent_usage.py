@@ -3,7 +3,6 @@ from datetime import timedelta
 from io import BytesIO
 from unittest.mock import patch
 
-from django.test import TestCase
 from django.utils import timezone
 from pypdf import PdfReader
 
@@ -11,9 +10,10 @@ from src.db.models import NlpDocument, NlpTextVersion
 from src.nlp.contracts import bytes_hash
 from src.services.precedent_usage import extract, summarize
 from tests.access_helpers import authorize_data
+from tests.snapshot_helpers import SnapshotTestCase
 
 
-class PrecedentUsageTests(TestCase):
+class PrecedentUsageTests(SnapshotTestCase):
     scope = dict(court='TJDFT', subject=None, start='2024-01-01', end='2024-12-31')
 
     def version(self, text, key='TJDFT:engineering-only', **metadata):

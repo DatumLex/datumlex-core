@@ -2,8 +2,9 @@
 from copy import deepcopy
 from io import BytesIO
 from zipfile import ZipFile
-from django.test import TestCase, TransactionTestCase
+
 from django.db import connection
+from django.test import TestCase, TransactionTestCase
 
 from src.accounts.models import Court, User
 from src.db.court_catalog import ACTIVE_COURTS

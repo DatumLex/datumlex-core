@@ -19,9 +19,10 @@ from django.middleware.csrf import get_token
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
+from src.db.court_catalog import ACTIVE_COURTS
+
 from .middleware import denied
 from .models import AuditEvent, Court, RequestLimit, User
-from src.db.court_catalog import ACTIVE_COURTS
 
 
 def csrf_failure(request, reason=""):

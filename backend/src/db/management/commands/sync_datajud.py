@@ -3,10 +3,10 @@ from datetime import date
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 
+from src.db.court_catalog import ACTIVE_COURTS as COURTS
 from src.db.models import ExtractionRun
 from src.db.subject_catalog import DEFAULT_DATAJUD_SUBJECT_CODES_CSV
 from src.services.period import HISTORY_START, today
-from src.db.court_catalog import ACTIVE_COURTS as COURTS
 
 
 class Command(BaseCommand):

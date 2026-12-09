@@ -1,0 +1,461 @@
+{
+  "original_combined_head": "266f66e7f9134977ca952eaa1a06f8809aaee868",
+  "backup_ref": "refs/codex/backups/ci-before-quality-split-20261206",
+  "original_main": "bc45cda8cf0546f6814943beb83c97ef17d87ec4",
+  "quality_original_commits": [
+    "e8d0908d9e6df8c14d9ae1dbbb1da23216b24d85",
+    "940d266ca2d0e29a2cc27d9ff9e4036b324c7d70",
+    "6b6e1561db6595ce9a44980374f1620d3a25f917",
+    "7ce4d0e07164e7aec0f131a213e68544f4431e0f",
+    "37d7259dc48c2e97b000bca663b1bc13d9c7db0a",
+    "34d372333239a2449fb683e1787f7c86da33f146",
+    "724851b68037eb2c75e1447148d82a6e9d91eaa8",
+    "5d5942e361d537bd46e06d45e8dbbdf3ed24ee1b",
+    "b7e75c77abd6e7a6f5952e3bf39059a85fb12747",
+    "23718d09528628bee7519c654b989f868094220e",
+    "e4cf6e85402191fc5cf5884e70cdc60a5448f293",
+    "36ed58e8cfad87700a50f5f1f8acd3ce2db091ee",
+    "e8d9f1307782699a2df8b64b35c3836ca70edf47",
+    "79fc389bc445187dea2dbf7578bbf1b6cc9ae6b1",
+    "e57403f7fe192bfb397de1bb79dc096ccdf3c321",
+    "3b0c6fa64d25c220f6f6c0c8b832ae73fc18c317",
+    "84d8ba529b2c71460b26d38035b59e9f903411b7",
+    "f845797187ed973a56b6a848808c49a8e2ccae32",
+    "c42fcd93dd3d97e63a2ef52671c380c6d5ca973b",
+    "bf4fe2d49c92b981f795616a9006b0fa670927f3",
+    "50d076d0dfa4e03a579e21759c47dfcef18089c5",
+    "23e34f11cd4fa5b9d293a7ea9641e9872ba5f605",
+    "9935f3c153e46708d3358a6bc2fcac9e5968cf46",
+    "d2dee9b9f390106a811c4e416f318dc37a0cfa99",
+    "bb9135ba8bff8d19a26396e99e629b34b614948b",
+    "744c066716e4d51c18da6513d9e0f635d271a701",
+    "373c4e74891c56c13937b5bd2b471f4b97119b55",
+    "9bccb988bc162e31d0b0e963ac7005f1f8c06cee",
+    "c0338f8eac309d7754f4c040237863e61b08ebee",
+    "4ee85d8feded7d2b2c9a4e45ee62fb1973553980",
+    "e02fc29cdfe78d13d0f75ae997cdf92d92778277",
+    "b01745bcc41a5247db52b82c0561a21a0520d147"
+  ],
+  "ci_original_commits": [
+    "2c1e42c",
+    "3413e40",
+    "d54c0b0",
+    "a7df118",
+    "f562f26",
+    "266f66e"
+  ],
+  "notes": [
+    "Excel import sorting must be extracted independently from the transactional fixture commit.",
+    "The six PostgreSQL export failures predate quality and their fixture/ordering fixes stay in CI.",
+    "CD must not be created or implemented before approved CI integration."
+  ],
+  "quality_commit_mapping": [
+    {
+      "original": "e8d0908d9e6df8c14d9ae1dbbb1da23216b24d85",
+      "quality": "59808a2b1b08c2fc3788fe3d3b4ebb73bda974e1",
+      "same_patch_id": true
+    },
+    {
+      "original": "940d266ca2d0e29a2cc27d9ff9e4036b324c7d70",
+      "quality": "54a34c124b3bd90417cc5891c7bd87804dd02e85",
+      "same_patch_id": true
+    },
+    {
+      "original": "6b6e1561db6595ce9a44980374f1620d3a25f917",
+      "quality": "bedce3d02e4a605e9be82628f2d9eedf0c2d48ec",
+      "same_patch_id": true
+    },
+    {
+      "original": "7ce4d0e07164e7aec0f131a213e68544f4431e0f",
+      "quality": "eea6be544d248496fe4ba29c5d7ba3f0b0e34891",
+      "same_patch_id": true
+    },
+    {
+      "original": "37d7259dc48c2e97b000bca663b1bc13d9c7db0a",
+      "quality": "51d1c48531ad975a6b07fd03909eee5bb998ebe3",
+      "same_patch_id": true
+    },
+    {
+      "original": "34d372333239a2449fb683e1787f7c86da33f146",
+      "quality": "3cbefdc5cb91b1781f92864143200df9d39ceda0",
+      "same_patch_id": true
+    },
+    {
+      "original": "724851b68037eb2c75e1447148d82a6e9d91eaa8",
+      "quality": "1ce103aa617549d51cd029772488061886bf2237",
+      "same_patch_id": true
+    },
+    {
+      "original": "5d5942e361d537bd46e06d45e8dbbdf3ed24ee1b",
+      "quality": "81ace9a6fe73047523d9bdcdda17c5e9ae1bd6fb",
+      "same_patch_id": true
+    },
+    {
+      "original": "b7e75c77abd6e7a6f5952e3bf39059a85fb12747",
+      "quality": "05a1b9189b76050bf59f771a49ba79d6a21f37a4",
+      "same_patch_id": true
+    },
+    {
+      "original": "23718d09528628bee7519c654b989f868094220e",
+      "quality": "e03fdba3112c3dc61cdb3d3b550475854c93aaf5",
+      "same_patch_id": true
+    },
+    {
+      "original": "e4cf6e85402191fc5cf5884e70cdc60a5448f293",
+      "quality": "a314b72bd5845c3a72ef5da4296be2dcb071028b",
+      "same_patch_id": true
+    },
+    {
+      "original": "36ed58e8cfad87700a50f5f1f8acd3ce2db091ee",
+      "quality": "2d74e20eb0e402566f87e473ee8324b6c73b0e61",
+      "same_patch_id": true
+    },
+    {
+      "original": "e8d9f1307782699a2df8b64b35c3836ca70edf47",
+      "quality": "35f966fd75dd959cddee9b0c828e6cee31c821d3",
+      "same_patch_id": true
+    },
+    {
+      "original": "79fc389bc445187dea2dbf7578bbf1b6cc9ae6b1",
+      "quality": "cc4e6ed52911818174ffaa0e6e1bb8c560f03ab5",
+      "same_patch_id": true
+    },
+    {
+      "original": "e57403f7fe192bfb397de1bb79dc096ccdf3c321",
+      "quality": "6c67b1332e768312e3514642b625b66f8c777255",
+      "same_patch_id": true
+    },
+    {
+      "original": "3b0c6fa64d25c220f6f6c0c8b832ae73fc18c317",
+      "quality": "5cffb244f733c5fa572bd778d0422f3d2e286010",
+      "same_patch_id": true
+    },
+    {
+      "original": "84d8ba529b2c71460b26d38035b59e9f903411b7",
+      "quality": "68a18b2ef233a997d0cc6522f82d1d94efa35bc7",
+      "same_patch_id": true
+    },
+    {
+      "original": "f845797187ed973a56b6a848808c49a8e2ccae32",
+      "quality": "86362c827191ddaa15f47714d7faccdc8205fc93",
+      "same_patch_id": true
+    },
+    {
+      "original": "c42fcd93dd3d97e63a2ef52671c380c6d5ca973b",
+      "quality": "71fabdfc58328d4a386d2b4d0b5a3eb37e093314",
+      "same_patch_id": true
+    },
+    {
+      "original": "bf4fe2d49c92b981f795616a9006b0fa670927f3",
+      "quality": "78da0324db8c4e74518c0834ea32337c87ebf445",
+      "same_patch_id": true
+    },
+    {
+      "original": "50d076d0dfa4e03a579e21759c47dfcef18089c5",
+      "quality": "990ea86a346157c6f21d314fc5cbc6ae0a5d1a6d",
+      "same_patch_id": true
+    },
+    {
+      "original": "23e34f11cd4fa5b9d293a7ea9641e9872ba5f605",
+      "quality": "8b5510085c39d9e121c1e18e5cea28fd4d6957c9",
+      "same_patch_id": true
+    },
+    {
+      "original": "9935f3c153e46708d3358a6bc2fcac9e5968cf46",
+      "quality": "f9fff655deaf56f910362753ec95e6e49793a19f",
+      "same_patch_id": true
+    },
+    {
+      "original": "d2dee9b9f390106a811c4e416f318dc37a0cfa99",
+      "quality": "1479978908a5181d3bd4e2f8b3fb6be13e6c69bf",
+      "same_patch_id": true
+    },
+    {
+      "original": "bb9135ba8bff8d19a26396e99e629b34b614948b",
+      "quality": "50e23a4ed13c6cd8338124abf90f0729a507d2a8",
+      "same_patch_id": true
+    },
+    {
+      "original": "744c066716e4d51c18da6513d9e0f635d271a701",
+      "quality": "b1a73d2cf64d56f5c4f368ef3da387cb46cca673",
+      "same_patch_id": true
+    },
+    {
+      "original": "373c4e74891c56c13937b5bd2b471f4b97119b55",
+      "quality": "64eda9c7f62fdbda6cc14783c5cfe34ad42b7665",
+      "same_patch_id": true
+    },
+    {
+      "original": "9bccb988bc162e31d0b0e963ac7005f1f8c06cee",
+      "quality": "a334e91e20bae33e4f1463930dfba3a09e72c63a",
+      "same_patch_id": true
+    },
+    {
+      "original": "c0338f8eac309d7754f4c040237863e61b08ebee",
+      "quality": "0a987afcc0fc34c876cfb143b7a4c167e4a223e8",
+      "same_patch_id": true
+    },
+    {
+      "original": "4ee85d8feded7d2b2c9a4e45ee62fb1973553980",
+      "quality": "466be4fd2172bf555d4e16f4f06b378aa4c31c2d",
+      "same_patch_id": true
+    },
+    {
+      "original": "e02fc29cdfe78d13d0f75ae997cdf92d92778277",
+      "quality": "dcfec266bfa66d76eed3915377b358038967eb78",
+      "same_patch_id": true
+    },
+    {
+      "original": "b01745bcc41a5247db52b82c0561a21a0520d147",
+      "quality": "c432c19b2c63fff97e8de5c138a3ac44186f00c5",
+      "same_patch_id": true
+    }
+  ],
+  "extra_excel_sort_commit": "977aac8e5c45dbaf6822a320ce503ca1e921103c",
+  "quality_source_head": "977aac8e5c45dbaf6822a320ce503ca1e921103c",
+  "patch_ids_preserved": true,
+  "quality_modified_files": [
+    "backend/config/urls.py",
+    "backend/scripts/check_etl_setup.py",
+    "backend/scripts/etl_status.py",
+    "backend/scripts/scheduled_datajud_sync.py",
+    "backend/src/accounts/views.py",
+    "backend/src/api/datajud_client.py",
+    "backend/src/api/pangea_client.py",
+    "backend/src/api/pangea_scope.py",
+    "backend/src/db/management/commands/extract_datajud.py",
+    "backend/src/db/management/commands/import_pangea_raw.py",
+    "backend/src/db/management/commands/index_jurisprudence_queues.py",
+    "backend/src/db/management/commands/refresh_datajud.py",
+    "backend/src/db/management/commands/refresh_legal_corpus.py",
+    "backend/src/db/management/commands/register_courts.py",
+    "backend/src/db/management/commands/sync_datajud.py",
+    "backend/src/db/management/commands/sync_pangea.py",
+    "backend/src/db/migrations/0015_legalnarrativedraft.py",
+    "backend/src/db/models.py",
+    "backend/src/nlp/__main__.py",
+    "backend/src/nlp/adapters.py",
+    "backend/src/nlp/cache.py",
+    "backend/src/nlp/reference_sources.py",
+    "backend/src/nlp/thesis_display.py",
+    "backend/src/routes/corpus.py",
+    "backend/src/routes/legal_chat.py",
+    "backend/src/routes/statistics.py",
+    "backend/src/services/analytical_context.py",
+    "backend/src/services/corpus_catalog.py",
+    "backend/src/services/excel_report.py",
+    "backend/src/services/legal_chat.py",
+    "backend/src/services/nlp_evidence.py",
+    "backend/src/services/research.py",
+    "backend/src/services/statistics_service.py",
+    "backend/src/services/subject_groups.py",
+    "backend/tests/test_corpus_catalog.py",
+    "backend/tests/test_corpus_queue_index.py",
+    "backend/tests/test_court_coverage.py",
+    "backend/tests/test_cross_source_matching.py",
+    "backend/tests/test_dashboard_filter_options.py",
+    "backend/tests/test_elt_job_isolation.py",
+    "backend/tests/test_elt_runtime.py",
+    "backend/tests/test_excel_report.py",
+    "backend/tests/test_extraction_automation.py",
+    "backend/tests/test_legal_chat.py",
+    "backend/tests/test_manual_datajud.py",
+    "backend/tests/test_nlp_computation_cache.py",
+    "backend/tests/test_pangea_raw_import.py",
+    "backend/tests/test_pangea_scope.py",
+    "backend/tests/test_reference_nlp.py",
+    "backend/tests/test_script_bootstrap.py",
+    "backend/tests/test_thesis_display.py",
+    "etl/pangea.py",
+    "tools/doctrine/collect_doctrine.py",
+    "tools/doctrine/collect_doctrine_raw.py",
+    "tools/doctrine/discover_ril.py",
+    "tools/doctrine/import_doctrine_local.py",
+    "tools/doctrine/test_discover_ril.py",
+    "tools/nlp_validation/collect_batch.py",
+    "tools/nlp_validation/collect_djen_acordaos.py",
+    "tools/nlp_validation/collect_ementas.py",
+    "tools/nlp_validation/collect_multicourt_publications.py",
+    "tools/nlp_validation/collect_other_courts.py",
+    "tools/nlp_validation/collect_pangea_raw.py",
+    "tools/nlp_validation/collect_priority.py",
+    "tools/nlp_validation/collect_tjdft_texts.py",
+    "tools/nlp_validation/collect_until_target.py",
+    "tools/nlp_validation/collection_coverage.py",
+    "tools/nlp_validation/elt.py",
+    "tools/nlp_validation/etl_runtime.py",
+    "tools/nlp_validation/import_local_results.py",
+    "tools/nlp_validation/nlp_review_server.py",
+    "tools/nlp_validation/nlp_validation.py",
+    "tools/nlp_validation/report_coverage.py",
+    "tools/nlp_validation/run_nlp_local.py",
+    "tools/nlp_validation/test_multicourt_collection.py",
+    "tools/nlp_validation/test_nlp_validation.py",
+    "tools/nlp_validation/test_tjdft_collection.py",
+    "tools/popular_datajud_historico.py"
+  ],
+  "quality_pg_inherited_failure_set": [
+    "tests.test_excel_report.ExcelTests.test_all_documents_filters_and_types",
+    "tests.test_excel_report.ExcelTests.test_permissions_validation_and_method",
+    "tests.test_historical_report.HistoricalReportTests.test_pangea_dates_pending_review_and_court_scope",
+    "tests.test_historical_report.HistoricalReportTests.test_pdf_filtering_permissions_and_empty_denominator",
+    "tests.test_precedent_usage.PrecedentUsageTests.test_endpoint_permissions_pagination_and_pdf_use_same_real_calculation",
+    "tests.test_report_nlp.ReportNlpTests.test_pdf_reports_processing_without_claiming_legal_review"
+  ],
+  "quality_pg_failure_set_matches_main": true,
+  "quality_scope_has_no_ci_or_frontend_changes": true,
+  "quality_base_for_ci": "4f5cf3a73c0a4a1a6775fce0fec54a83ad62df8e",
+  "ci_preparation_head": "ed084a07713622efb069318e0ef575cea352df41",
+  "ci_commit_mapping": [
+    {
+      "original": "2c1e42c",
+      "ci": "c68a352102260ec58905fa107d6602c51d8a52ac"
+    },
+    {
+      "original": "3413e40",
+      "ci": "a47d8a48a20dd55d69d6fd78ccb4cbce6ebeb94b"
+    },
+    {
+      "original": "d54c0b0",
+      "ci": "581b84d23cb6e35cdd7f811285aabc5585985a1d"
+    },
+    {
+      "original": "a7df118",
+      "ci": "7b58aa73bbce5f6b71d0c008afbc8a19d165fd60"
+    },
+    {
+      "original": "f562f26",
+      "ci": "7cd9f6cd869a7886a3ba45f7ad5d4f98d5afbcf1"
+    },
+    {
+      "original": "266f66e",
+      "ci": "ed084a07713622efb069318e0ef575cea352df41"
+    }
+  ],
+  "ci_runtime_tree_matches_approved_combined": true,
+  "only_additions_vs_approved_combined": [
+    "docs/operations/RUFF-QUALITY-DELIVERY.md",
+    "docs/operations/evidence/ruff-quality-pr-2026-12-06.json"
+  ],
+  "quality_not_replayed_in_ci": true,
+  "expected_conflict_resolution": "Excel: preserve quality import sorting, add only approved CI fixture behavior; final file byte-identical to prior approved combined snapshot.",
+  "ci_modified_files_relative_to_quality": [
+    ".github/pull_request_template.md",
+    ".github/workflows/process-monitor.yml",
+    ".github/workflows/reference-nlp-ci.yml",
+    ".github/workflows/testes.yml",
+    ".gitignore",
+    "README.md",
+    "backend/config/ci_settings.py",
+    "backend/docs/ci-reference-evidence.md",
+    "backend/src/services/pangea_report.py",
+    "backend/tests/snapshot_helpers.py",
+    "backend/tests/test_excel_report.py",
+    "backend/tests/test_historical_report.py",
+    "backend/tests/test_precedent_usage.py",
+    "backend/tests/test_report_nlp.py",
+    "backend/tests/test_snapshot_helpers.py",
+    "docs/operations/CI-VALIDATION.md",
+    "docs/operations/CONTINUOUS-INTEGRATION.md",
+    "docs/operations/PR-DELIVERY-PLAN.md",
+    "docs/operations/RENDER-PREMERGE-HOLD.md",
+    "docs/operations/RUFF-DIAGNOSIS.md",
+    "docs/operations/evidence/branch-separation-2026-12-06.json",
+    "docs/operations/evidence/ci-quality-remediation-2026-12-06.json",
+    "docs/operations/evidence/render-premerge-inspection-2026-12-06.json",
+    "docs/operations/evidence/ruff-diagnosis-2026-12-06.json",
+    "frontend/package-lock.json",
+    "scripts/ci/check.py",
+    "scripts/ci/lint-inventory.json",
+    "scripts/ci/lint.py",
+    "scripts/ci/process-monitor.mjs",
+    "scripts/ci/tests/process-monitor.test.mjs",
+    "scripts/ci/tests/test_gates.py",
+    "scripts/ci/tests/test_required_gates.py"
+  ],
+  "quality_modified_files_including_delivery_evidence": [
+    "backend/config/urls.py",
+    "backend/scripts/check_etl_setup.py",
+    "backend/scripts/etl_status.py",
+    "backend/scripts/scheduled_datajud_sync.py",
+    "backend/src/accounts/views.py",
+    "backend/src/api/datajud_client.py",
+    "backend/src/api/pangea_client.py",
+    "backend/src/api/pangea_scope.py",
+    "backend/src/db/management/commands/extract_datajud.py",
+    "backend/src/db/management/commands/import_pangea_raw.py",
+    "backend/src/db/management/commands/index_jurisprudence_queues.py",
+    "backend/src/db/management/commands/refresh_datajud.py",
+    "backend/src/db/management/commands/refresh_legal_corpus.py",
+    "backend/src/db/management/commands/register_courts.py",
+    "backend/src/db/management/commands/sync_datajud.py",
+    "backend/src/db/management/commands/sync_pangea.py",
+    "backend/src/db/migrations/0015_legalnarrativedraft.py",
+    "backend/src/db/models.py",
+    "backend/src/nlp/__main__.py",
+    "backend/src/nlp/adapters.py",
+    "backend/src/nlp/cache.py",
+    "backend/src/nlp/reference_sources.py",
+    "backend/src/nlp/thesis_display.py",
+    "backend/src/routes/corpus.py",
+    "backend/src/routes/legal_chat.py",
+    "backend/src/routes/statistics.py",
+    "backend/src/services/analytical_context.py",
+    "backend/src/services/corpus_catalog.py",
+    "backend/src/services/excel_report.py",
+    "backend/src/services/legal_chat.py",
+    "backend/src/services/nlp_evidence.py",
+    "backend/src/services/research.py",
+    "backend/src/services/statistics_service.py",
+    "backend/src/services/subject_groups.py",
+    "backend/tests/test_corpus_catalog.py",
+    "backend/tests/test_corpus_queue_index.py",
+    "backend/tests/test_court_coverage.py",
+    "backend/tests/test_cross_source_matching.py",
+    "backend/tests/test_dashboard_filter_options.py",
+    "backend/tests/test_elt_job_isolation.py",
+    "backend/tests/test_elt_runtime.py",
+    "backend/tests/test_excel_report.py",
+    "backend/tests/test_extraction_automation.py",
+    "backend/tests/test_legal_chat.py",
+    "backend/tests/test_manual_datajud.py",
+    "backend/tests/test_nlp_computation_cache.py",
+    "backend/tests/test_pangea_raw_import.py",
+    "backend/tests/test_pangea_scope.py",
+    "backend/tests/test_reference_nlp.py",
+    "backend/tests/test_script_bootstrap.py",
+    "backend/tests/test_thesis_display.py",
+    "docs/operations/RUFF-QUALITY-DELIVERY.md",
+    "docs/operations/evidence/ruff-quality-pr-2026-12-06.json",
+    "etl/pangea.py",
+    "tools/doctrine/collect_doctrine.py",
+    "tools/doctrine/collect_doctrine_raw.py",
+    "tools/doctrine/discover_ril.py",
+    "tools/doctrine/import_doctrine_local.py",
+    "tools/doctrine/test_discover_ril.py",
+    "tools/nlp_validation/collect_batch.py",
+    "tools/nlp_validation/collect_djen_acordaos.py",
+    "tools/nlp_validation/collect_ementas.py",
+    "tools/nlp_validation/collect_multicourt_publications.py",
+    "tools/nlp_validation/collect_other_courts.py",
+    "tools/nlp_validation/collect_pangea_raw.py",
+    "tools/nlp_validation/collect_priority.py",
+    "tools/nlp_validation/collect_tjdft_texts.py",
+    "tools/nlp_validation/collect_until_target.py",
+    "tools/nlp_validation/collection_coverage.py",
+    "tools/nlp_validation/elt.py",
+    "tools/nlp_validation/etl_runtime.py",
+    "tools/nlp_validation/import_local_results.py",
+    "tools/nlp_validation/nlp_review_server.py",
+    "tools/nlp_validation/nlp_validation.py",
+    "tools/nlp_validation/report_coverage.py",
+    "tools/nlp_validation/run_nlp_local.py",
+    "tools/nlp_validation/test_multicourt_collection.py",
+    "tools/nlp_validation/test_nlp_validation.py",
+    "tools/nlp_validation/test_tjdft_collection.py",
+    "tools/popular_datajud_historico.py"
+  ],
+  "cd_branch_created": false,
+  "remote_mutations_performed": false,
+  "full_post_quality_merge_ci_rerun": "pending actual authorized quality integration; previous accepted source run is provenance only"
+}

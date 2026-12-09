@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-06",
+  "source_sha": "f562f26ea86d2272be99d60f5bdd5eff82ab1ffc",
+  "local_execution_only": true,
+  "strict_ruff_before": 460,
+  "strict_ruff_after": 0,
+  "main_snapshot_findings": 461,
+  "safe_phase_after": 367,
+  "mechanical_phase_after": 18,
+  "manual_phase_after": 0,
+  "quality_commits": 32,
+  "files_in_quality_range": 77,
+  "changed_lines_in_quality_range": 5520,
+  "safe_diagnostics_resolved": 94,
+  "mechanical_statement_diagnostics_resolved": 347,
+  "mechanical_ast_equivalent_files": 31,
+  "manual_bootstrap_files": 10,
+  "original_test_preservation": {
+    "baseline": "a7df118",
+    "original_test_methods": 297,
+    "missing": [],
+    "assertions_changed": []
+  },
+  "policy": {
+    "new_noqa_allowances": [],
+    "ruff_config_unchanged": true,
+    "final_findings": 0
+  },
+  "stages": [
+    {
+      "stage": "commit-backend",
+      "duration_seconds": 40.25,
+      "exit_code": 0
+    },
+    {
+      "stage": "commit-frontend",
+      "duration_seconds": 58.75,
+      "exit_code": 0
+    },
+    {
+      "stage": "secondary-postgres",
+      "duration_seconds": 191.203,
+      "exit_code": 0
+    },
+    {
+      "stage": "secondary-windows",
+      "duration_seconds": 10.625,
+      "exit_code": 0
+    }
+  ],
+  "runtime": {
+    "python": "3.12.14",
+    "node": "v22.16.0",
+    "ruff": "0.16.8"
+  },
+  "counts": {
+    "backend_postgres_passed": 290,
+    "backend_postgres_inherited_optional_skip": 1,
+    "backend_unit_passed": 84,
+    "windows_passed": 14,
+    "doctrine_tools_passed": 6,
+    "nlp_tools_passed": 18,
+    "ci_tooling_passed": 14,
+    "frontend_passed": 10,
+    "monitor_passed": 7
+  },
+  "notes": [
+    "Two F401 candidates are intentional public exports; preserved through explicit aliases after tests rejected their deletion.",
+    "An import alias split produced one extra E402; all occurrences were subsequently resolved.",
+    "An initial local formatter CRLF artifact was invalidated and its unpublished commits were replaced; final 31-file AST validation passed.",
+    "No rule/configuration relaxation, new noqa, removed tests, push, merge, deploy or remote configuration changes."
+  ]
+}

@@ -1,6 +1,7 @@
 import json
 
 from django.http import HttpResponse, JsonResponse
+
 from src.routes.nlp_dashboard import endpoint
 from src.services import legal_chat as service
 

@@ -1,0 +1,1166 @@
+{
+  "ruff_version": "ruff 0.16.8",
+  "main_total": 461,
+  "branch_total": 460,
+  "main_codes": {
+    "I001": 91,
+    "E402": 17,
+    "E701": 146,
+    "E702": 201,
+    "F401": 6
+  },
+  "branch_codes": {
+    "I001": 90,
+    "E402": 17,
+    "E701": 146,
+    "E702": 201,
+    "F401": 6
+  },
+  "new_fingerprints": [],
+  "removed_fingerprints": [
+    [
+      "backend/tests/test_excel_report.py",
+      "I001",
+      "Import block is un-sorted or un-formatted",
+      "from io import BytesIO"
+    ]
+  ],
+  "by_file": [
+    {
+      "file": "backend/config/urls.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/scripts/check_etl_setup.py",
+      "total": 2,
+      "codes": {
+        "I001": 1,
+        "E402": 1
+      },
+      "tool_severity": {
+        "error": 2
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/scripts/etl_status.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/scripts/scheduled_datajud_sync.py",
+      "total": 4,
+      "codes": {
+        "I001": 2,
+        "E402": 2
+      },
+      "tool_severity": {
+        "error": 4
+      },
+      "safe_direct_fixes": 2
+    },
+    {
+      "file": "backend/src/accounts/views.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/api/datajud_client.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/api/pangea_client.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/api/pangea_scope.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/db/management/commands/extract_datajud.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/db/management/commands/import_pangea_raw.py",
+      "total": 18,
+      "codes": {
+        "I001": 1,
+        "E701": 4,
+        "E702": 13
+      },
+      "tool_severity": {
+        "error": 18
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/db/management/commands/index_jurisprudence_queues.py",
+      "total": 9,
+      "codes": {
+        "I001": 1,
+        "E701": 5,
+        "E702": 3
+      },
+      "tool_severity": {
+        "error": 9
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/db/management/commands/refresh_datajud.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/db/management/commands/refresh_legal_corpus.py",
+      "total": 18,
+      "codes": {
+        "I001": 1,
+        "E701": 8,
+        "E702": 9
+      },
+      "tool_severity": {
+        "error": 18
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/db/management/commands/register_courts.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/db/management/commands/sync_datajud.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/db/management/commands/sync_pangea.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/db/migrations/0015_legalnarrativedraft.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/db/models.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/nlp/__main__.py",
+      "total": 11,
+      "codes": {
+        "I001": 1,
+        "E702": 6,
+        "E701": 4
+      },
+      "tool_severity": {
+        "error": 11
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/nlp/adapters.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/nlp/cache.py",
+      "total": 9,
+      "codes": {
+        "I001": 1,
+        "E702": 4,
+        "E701": 4
+      },
+      "tool_severity": {
+        "error": 9
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/nlp/reference_sources.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/nlp/thesis_display.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/routes/corpus.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/routes/legal_chat.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/routes/statistics.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/services/analytical_context.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/services/corpus_catalog.py",
+      "total": 18,
+      "codes": {
+        "I001": 1,
+        "F401": 2,
+        "E701": 14,
+        "E702": 1
+      },
+      "tool_severity": {
+        "error": 18
+      },
+      "safe_direct_fixes": 3
+    },
+    {
+      "file": "backend/src/services/excel_report.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/services/legal_chat.py",
+      "total": 2,
+      "codes": {
+        "I001": 1,
+        "E702": 1
+      },
+      "tool_severity": {
+        "error": 2
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/services/nlp_evidence.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/services/research.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/services/statistics_service.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/src/services/subject_groups.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_corpus_catalog.py",
+      "total": 5,
+      "codes": {
+        "I001": 1,
+        "E701": 2,
+        "E702": 2
+      },
+      "tool_severity": {
+        "error": 5
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_corpus_queue_index.py",
+      "total": 3,
+      "codes": {
+        "I001": 1,
+        "E702": 1,
+        "E701": 1
+      },
+      "tool_severity": {
+        "error": 3
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_court_coverage.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_cross_source_matching.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_dashboard_filter_options.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_elt_job_isolation.py",
+      "total": 7,
+      "codes": {
+        "I001": 1,
+        "F401": 1,
+        "E702": 5
+      },
+      "tool_severity": {
+        "error": 7
+      },
+      "safe_direct_fixes": 2
+    },
+    {
+      "file": "backend/tests/test_elt_runtime.py",
+      "total": 14,
+      "codes": {
+        "I001": 2,
+        "F401": 1,
+        "E701": 4,
+        "E702": 7
+      },
+      "tool_severity": {
+        "error": 14
+      },
+      "safe_direct_fixes": 3
+    },
+    {
+      "file": "backend/tests/test_extraction_automation.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_legal_chat.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_manual_datajud.py",
+      "total": 7,
+      "codes": {
+        "I001": 2,
+        "E702": 3,
+        "E701": 2
+      },
+      "tool_severity": {
+        "error": 7
+      },
+      "safe_direct_fixes": 2
+    },
+    {
+      "file": "backend/tests/test_nlp_computation_cache.py",
+      "total": 13,
+      "codes": {
+        "I001": 1,
+        "E702": 11,
+        "E701": 1
+      },
+      "tool_severity": {
+        "error": 13
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_pangea_raw_import.py",
+      "total": 17,
+      "codes": {
+        "I001": 1,
+        "E702": 15,
+        "E701": 1
+      },
+      "tool_severity": {
+        "error": 17
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_pangea_scope.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_reference_nlp.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "backend/tests/test_thesis_display.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "etl/pangea.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/doctrine/collect_doctrine.py",
+      "total": 13,
+      "codes": {
+        "I001": 3,
+        "E402": 2,
+        "E702": 3,
+        "E701": 5
+      },
+      "tool_severity": {
+        "error": 13
+      },
+      "safe_direct_fixes": 3
+    },
+    {
+      "file": "tools/doctrine/collect_doctrine_raw.py",
+      "total": 4,
+      "codes": {
+        "I001": 1,
+        "E702": 3
+      },
+      "tool_severity": {
+        "error": 4
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/doctrine/discover_ril.py",
+      "total": 25,
+      "codes": {
+        "I001": 1,
+        "F401": 1,
+        "E702": 11,
+        "E701": 12
+      },
+      "tool_severity": {
+        "error": 25
+      },
+      "safe_direct_fixes": 2
+    },
+    {
+      "file": "tools/doctrine/import_doctrine_local.py",
+      "total": 4,
+      "codes": {
+        "I001": 1,
+        "E702": 2,
+        "E701": 1
+      },
+      "tool_severity": {
+        "error": 4
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/doctrine/test_discover_ril.py",
+      "total": 8,
+      "codes": {
+        "I001": 1,
+        "E702": 6,
+        "E701": 1
+      },
+      "tool_severity": {
+        "error": 8
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/collect_batch.py",
+      "total": 4,
+      "codes": {
+        "I001": 1,
+        "E702": 2,
+        "E701": 1
+      },
+      "tool_severity": {
+        "error": 4
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/collect_djen_acordaos.py",
+      "total": 4,
+      "codes": {
+        "I001": 2,
+        "E402": 2
+      },
+      "tool_severity": {
+        "error": 4
+      },
+      "safe_direct_fixes": 2
+    },
+    {
+      "file": "tools/nlp_validation/collect_ementas.py",
+      "total": 6,
+      "codes": {
+        "I001": 1,
+        "E402": 1,
+        "E701": 3,
+        "E702": 1
+      },
+      "tool_severity": {
+        "error": 6
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/collect_multicourt_publications.py",
+      "total": 29,
+      "codes": {
+        "I001": 1,
+        "F401": 1,
+        "E701": 11,
+        "E702": 16
+      },
+      "tool_severity": {
+        "error": 29
+      },
+      "safe_direct_fixes": 2
+    },
+    {
+      "file": "tools/nlp_validation/collect_other_courts.py",
+      "total": 15,
+      "codes": {
+        "I001": 1,
+        "E702": 9,
+        "E701": 5
+      },
+      "tool_severity": {
+        "error": 15
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/collect_pangea_raw.py",
+      "total": 17,
+      "codes": {
+        "I001": 3,
+        "E702": 10,
+        "E701": 4
+      },
+      "tool_severity": {
+        "error": 17
+      },
+      "safe_direct_fixes": 2
+    },
+    {
+      "file": "tools/nlp_validation/collect_priority.py",
+      "total": 4,
+      "codes": {
+        "I001": 1,
+        "E702": 2,
+        "E701": 1
+      },
+      "tool_severity": {
+        "error": 4
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/collect_tjdft_texts.py",
+      "total": 2,
+      "codes": {
+        "I001": 1,
+        "E402": 1
+      },
+      "tool_severity": {
+        "error": 2
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/collect_until_target.py",
+      "total": 4,
+      "codes": {
+        "I001": 1,
+        "E702": 2,
+        "E701": 1
+      },
+      "tool_severity": {
+        "error": 4
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/collection_coverage.py",
+      "total": 3,
+      "codes": {
+        "I001": 1,
+        "E402": 2
+      },
+      "tool_severity": {
+        "error": 3
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/elt.py",
+      "total": 38,
+      "codes": {
+        "I001": 2,
+        "E702": 18,
+        "E701": 18
+      },
+      "tool_severity": {
+        "error": 38
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/etl_runtime.py",
+      "total": 33,
+      "codes": {
+        "I001": 1,
+        "E702": 17,
+        "E701": 15
+      },
+      "tool_severity": {
+        "error": 33
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/import_local_results.py",
+      "total": 3,
+      "codes": {
+        "I001": 3
+      },
+      "tool_severity": {
+        "error": 3
+      },
+      "safe_direct_fixes": 3
+    },
+    {
+      "file": "tools/nlp_validation/nlp_review_server.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/nlp_validation.py",
+      "total": 12,
+      "codes": {
+        "I001": 2,
+        "E402": 3,
+        "E701": 7
+      },
+      "tool_severity": {
+        "error": 12
+      },
+      "safe_direct_fixes": 2
+    },
+    {
+      "file": "tools/nlp_validation/report_coverage.py",
+      "total": 3,
+      "codes": {
+        "I001": 1,
+        "E402": 2
+      },
+      "tool_severity": {
+        "error": 3
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/run_nlp_local.py",
+      "total": 3,
+      "codes": {
+        "I001": 2,
+        "E402": 1
+      },
+      "tool_severity": {
+        "error": 3
+      },
+      "safe_direct_fixes": 2
+    },
+    {
+      "file": "tools/nlp_validation/test_multicourt_collection.py",
+      "total": 5,
+      "codes": {
+        "I001": 1,
+        "E701": 4
+      },
+      "tool_severity": {
+        "error": 5
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/test_nlp_validation.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/nlp_validation/test_tjdft_collection.py",
+      "total": 1,
+      "codes": {
+        "I001": 1
+      },
+      "tool_severity": {
+        "error": 1
+      },
+      "safe_direct_fixes": 1
+    },
+    {
+      "file": "tools/popular_datajud_historico.py",
+      "total": 27,
+      "codes": {
+        "I001": 2,
+        "E701": 7,
+        "E702": 18
+      },
+      "tool_severity": {
+        "error": 27
+      },
+      "safe_direct_fixes": 2
+    }
+  ],
+  "formatter_dry_run": [
+    {
+      "file": "backend/src/db/management/commands/import_pangea_raw.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "backend/src/db/management/commands/index_jurisprudence_queues.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "backend/src/db/management/commands/refresh_legal_corpus.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "backend/src/nlp/__main__.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "backend/src/nlp/cache.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "backend/src/services/corpus_catalog.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1,
+        "F401": 2
+      }
+    },
+    {
+      "file": "backend/src/services/legal_chat.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "backend/tests/test_corpus_catalog.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "backend/tests/test_corpus_queue_index.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "backend/tests/test_elt_job_isolation.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1,
+        "F401": 1
+      }
+    },
+    {
+      "file": "backend/tests/test_elt_runtime.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 2,
+        "F401": 1
+      }
+    },
+    {
+      "file": "backend/tests/test_manual_datajud.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 2
+      }
+    },
+    {
+      "file": "backend/tests/test_nlp_computation_cache.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "backend/tests/test_pangea_raw_import.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/doctrine/collect_doctrine.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 3,
+        "E402": 2
+      }
+    },
+    {
+      "file": "tools/doctrine/collect_doctrine_raw.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/doctrine/discover_ril.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1,
+        "F401": 1
+      }
+    },
+    {
+      "file": "tools/doctrine/import_doctrine_local.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/doctrine/test_discover_ril.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/nlp_validation/collect_batch.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/nlp_validation/collect_ementas.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1,
+        "E402": 1
+      }
+    },
+    {
+      "file": "tools/nlp_validation/collect_multicourt_publications.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1,
+        "F401": 1
+      }
+    },
+    {
+      "file": "tools/nlp_validation/collect_other_courts.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/nlp_validation/collect_pangea_raw.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 2
+      }
+    },
+    {
+      "file": "tools/nlp_validation/collect_priority.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/nlp_validation/collect_until_target.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/nlp_validation/elt.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/nlp_validation/etl_runtime.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/nlp_validation/nlp_validation.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 2,
+        "E402": 3
+      }
+    },
+    {
+      "file": "tools/nlp_validation/test_multicourt_collection.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 1
+      }
+    },
+    {
+      "file": "tools/popular_datajud_historico.py",
+      "ast_equivalent": true,
+      "remaining_after_format": {
+        "I001": 2
+      }
+    }
+  ],
+  "source_files_unchanged": true
+}

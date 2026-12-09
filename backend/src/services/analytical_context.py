@@ -1,10 +1,10 @@
 """Canonical #165 context, shared by NLP readers and downstream export consumers."""
 from datetime import date
 
-from src.nlp.contracts import fingerprint
-from src.db.subject_catalog import DEFAULT_DATAJUD_SUBJECT_CODES
-from src.services.period import HISTORY_START, today
 from src.db.court_catalog import ACTIVE_COURTS as COURTS
+from src.db.subject_catalog import DEFAULT_DATAJUD_SUBJECT_CODES
+from src.nlp.contracts import fingerprint
+from src.services.period import HISTORY_START, today
 
 SOURCES = ('datajud', 'tjdft_jurisprudence', 'stj_jurisprudence', 'stj_precedent', 'bdjur_doctrine')
 OUTCOMES = ('granted', 'denied', 'partial', 'not_admitted', 'partial_knowledge',

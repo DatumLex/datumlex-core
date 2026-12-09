@@ -2,11 +2,11 @@ from datetime import date
 
 from django.db.models import Count, Exists, F, Max, Min, OuterRef
 
+from src.db.court_catalog import ACTIVE_COURTS as COURTS
 from src.db.models import ExtractionRun, FactProcess, FactProcessSubject
 from src.services.outcomes import summarize
-from src.services.subject_groups import matching_codes
 from src.services.period import HISTORY_START, today
-from src.db.court_catalog import ACTIVE_COURTS as COURTS
+from src.services.subject_groups import matching_codes
 
 
 class InvalidQuery(ValueError):

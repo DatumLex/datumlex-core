@@ -1,14 +1,15 @@
 """Report observed collection gaps and select the next focused Pangea query."""
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 from etl_runtime import atomic_json
 
-BACKEND = Path(__file__).resolve().parents[2] / 'backend'
-sys.path.insert(0, str(BACKEND))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
 from src.db.court_catalog import ACTIVE_COURTS
 from src.services.period import today
+
+BACKEND = Path(__file__).resolve().parents[2] / 'backend'
 
 BROAD_QUERY = 'responsabilidade civil'
 FOCUSED_QUERIES = ('dano moral', 'negativação indevida')

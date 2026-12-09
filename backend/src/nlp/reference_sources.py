@@ -5,8 +5,9 @@ from urllib.parse import urlencode
 
 from src.api.pangea_scope import canonical_court
 from src.db.court_catalog import ACTIVE_COURTS
-from .contracts import bytes_hash
+
 from .adapters import read_source
+from .contracts import bytes_hash
 
 
 def reference_queue(root, sources):

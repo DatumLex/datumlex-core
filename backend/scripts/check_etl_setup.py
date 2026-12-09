@@ -1,16 +1,17 @@
 """Check clone-local ETL prerequisites without collecting data or migrating."""
 import json
-from pathlib import Path
 import os
 import shutil
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 from uuid import uuid4
 
-BACKEND = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(BACKEND))
-sys.path.insert(0, str(BACKEND.parent / 'tools/nlp_validation'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1].parent / 'tools/nlp_validation'))
 from etl_runtime import atomic_json
+
+BACKEND = Path(__file__).resolve().parents[1]
 
 
 def check():

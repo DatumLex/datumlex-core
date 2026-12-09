@@ -1,14 +1,15 @@
 """Coverage ledger: acquired content by court/type/year, including missing coverage."""
-from collections import Counter
 import json
-from pathlib import Path
 import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'backend'))
+from src.db.court_catalog import ACTIVE_COURTS as COURTS
+from src.services.period import today
 
 PROJECT = Path(__file__).resolve().parents[2]
 ROOT = PROJECT / 'backend/data/operations'
-sys.path.insert(0, str(PROJECT / 'backend'))
-from src.db.court_catalog import ACTIVE_COURTS as COURTS
-from src.services.period import today
 
 
 def main():

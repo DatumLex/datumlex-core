@@ -1,5 +1,6 @@
 """Explicit mapping between local court codes and the public Pangea catalog."""
 from urllib.parse import urlparse
+
 from src.db.court_catalog import ACTIVE_COURTS
 
 PANGEA_ALIASES = {'TJDFT': 'TJDF', 'TRF1': 'TRF01', 'TRF3': 'TRF03'}

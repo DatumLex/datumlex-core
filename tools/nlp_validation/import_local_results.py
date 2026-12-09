@@ -1,11 +1,11 @@
 """Idempotent import of locally verified NLP outputs; no automatic legal approvals."""
-import json
 import argparse
-from copy import deepcopy
+import json
 import os
-from pathlib import Path
 import sys
-from uuid import NAMESPACE_URL, uuid5, UUID
+from copy import deepcopy
+from pathlib import Path
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 PROJECT = Path(__file__).resolve().parents[2]
 BACKEND = PROJECT / 'backend'
@@ -31,10 +31,11 @@ def main():
     import django
     django.setup()
     from django.conf import settings
+
+    from src.db.models import NlpExtraction
     from src.nlp.adapters import read_source
     from src.nlp.contracts import fingerprint, windows_path
     from src.services.nlp_evidence import persist_result
-    from src.db.models import NlpExtraction
     config = settings.DATABASES['default']
     if config['ENGINE'] != 'django.db.backends.sqlite3' and config.get('HOST') not in ('localhost', '127.0.0.1', '::1'):
         raise RuntimeError('Local target required')
@@ -68,6 +69,7 @@ def main():
         persist_result(result, text, request_key=uuid5(NAMESPACE_URL, 'datumlex-local:' + result['result_sha256']))
         count += 1
     import io
+
     from django.core.management import call_command
     call_command('refresh_legal_corpus', category='all', stdout=io.StringIO())
     print(json.dumps({'imported_or_verified': count, 'unchanged_skipped': unchanged, 'review_status': 'pending'}))

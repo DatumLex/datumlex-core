@@ -13,3 +13,5 @@ __pycache__/
 
 # Generated local test coverage report
 /output/coverage/
+/output/ci/
+/frontend/frontend.lcov

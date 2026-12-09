@@ -4,17 +4,31 @@ from unittest.mock import patch
 
 from django.core.management import call_command
 from django.core.management.base import CommandError
-from django.test import TestCase
 
 from src.db.models import ExtractionRun, LegalReference, PangeaImportRun
 from src.etl.loader import load_record
 from src.etl.transformer import normalize
 from src.services.analytical_context import resolve
 from tests.access_helpers import authorize_data
+from tests.snapshot_helpers import SnapshotTestCase
 from tests.test_pipeline import SCOPE, hit
 
 
-class HistoricalReportTests(TestCase):
+class HistoricalReportTests(SnapshotTestCase):
+    def test_reference_sample_orders_known_updates_before_unknown(self):
+        from src.services.pangea_report import report_references
+
+        run = PangeaImportRun.objects.create(scope={"query": "synthetic ordering regression"})
+        for identifier, updated in (("unknown", None), ("older", "2024-01-01"), ("latest", "2025-01-01")):
+            LegalReference.objects.create(
+                identifier=identifier, title=identifier, source_institution="STJ",
+                source_name="Pangea synthetic ordering", last_import_run=run,
+                source_updated_at=updated, published_at="2024-06-01",
+            )
+        result = report_references({"court": "STJ", "subject": None,
+                                    "start": "2024-01-01", "end": "2024-12-31"})
+        self.assertEqual([item["identifier"] for item in result["items"]], ["latest", "older", "unknown"])
+
     def setUp(self):
         authorize_data(self.client)
         self.scope = {**SCOPE, "start": "2016-01-01"}

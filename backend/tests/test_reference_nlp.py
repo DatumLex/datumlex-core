@@ -2,22 +2,20 @@
 import importlib.util
 import io
 import json
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
-from django.core.management import call_command
 from django.contrib.auth import get_user_model
-from src.nlp.contracts import windows_path
-
+from django.core.management import call_command
 from django.test import TestCase, override_settings
 
 from src.db.court_catalog import ACTIVE_COURTS
 from src.db.models import LegalCorpusItem, LegalReference, NlpDocument, NlpExtraction
 from src.nlp.adapters import SourceProblem, read_source
-from src.nlp.contracts import bytes_hash
+from src.nlp.contracts import bytes_hash, windows_path
 from src.nlp.reference_sources import reference_queue
 from src.nlp.topics import TOPICS
 from src.services.nlp_evidence import authorize

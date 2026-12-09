@@ -3,6 +3,7 @@ import re
 import unicodedata
 
 from django.db.models import Case, Count, F, IntegerField, Value, When
+
 from src.db.models import DimSubject, FactProcessSubject
 
 

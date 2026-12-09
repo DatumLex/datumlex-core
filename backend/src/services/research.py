@@ -15,7 +15,6 @@ from src.services.precedent_usage import summarize as usage_summary
 from src.services.statistics_service import InvalidQuery, filtered_processes, instance_series, metrics
 from src.services.subject_groups import matching_subject_codes
 
-
 TOPIC_LABELS = {key: label for key, label, _ in TOPICS}
 SOURCES = ("datajud", *CATEGORIES)
 TYPES = {"jurisprudence": "Decisão", "precedent": "Precedente", "doctrine": "Doutrina"}
