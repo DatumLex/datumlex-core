@@ -1,0 +1,32 @@
+test_ambiguous_post_recovered_from_comment_marker (test_sla_monitor.SLATests.test_ambiguous_post_recovered_from_comment_marker) ... ok
+test_api_permission_failure_is_sanitized (test_sla_monitor.SLATests.test_api_permission_failure_is_sanitized) ... ok
+test_archive_restoration_and_expiry_fail_closed (test_sla_monitor.SLATests.test_archive_restoration_and_expiry_fail_closed) ... ok
+test_backlog_never_notifies (test_sla_monitor.SLATests.test_backlog_never_notifies) ... ok
+test_breach_history_is_persisted_without_an_assignee (test_sla_monitor.SLATests.test_breach_history_is_persisted_without_an_assignee) ... ok
+test_comment_read_failure_prevents_all_writes (test_sla_monitor.SLATests.test_comment_read_failure_prevents_all_writes) ... ok
+test_corrupt_or_foreign_state_rejected (test_sla_monitor.SLATests.test_corrupt_or_foreign_state_rejected) ... ok
+test_dry_run_does_not_mutate_state_or_post (test_sla_monitor.SLATests.test_dry_run_does_not_mutate_state_or_post) ... ok
+test_empty_state_requires_explicit_initialization (test_sla_monitor.SLATests.test_empty_state_requires_explicit_initialization) ... ok
+test_exactly_24_hours_is_not_more_than_the_sla (test_sla_monitor.SLATests.test_exactly_24_hours_is_not_more_than_the_sla) ... ok
+test_future_history_is_rejected (test_sla_monitor.SLATests.test_future_history_is_rejected) ... ok
+test_intermediate_transitions_and_reentry_are_not_missed (test_sla_monitor.SLATests.test_intermediate_transitions_and_reentry_are_not_missed) ... ok
+test_late_authoritative_event_retains_reminder_episode (test_sla_monitor.SLATests.test_late_authoritative_event_retains_reminder_episode) ... ok
+test_local_transport_cannot_post (test_sla_monitor.SLATests.test_local_transport_cannot_post) ... ok
+test_missing_history_starts_at_first_observation (test_sla_monitor.SLATests.test_missing_history_starts_at_first_observation) ... ok
+test_notify_cli_is_blocked_outside_trusted_actions (test_sla_monitor.SLATests.test_notify_cli_is_blocked_outside_trusted_actions) ... ok
+test_overdue_mentions_responsible (test_sla_monitor.SLATests.test_overdue_mentions_responsible) ... ok
+test_overdue_without_assignee_is_visible_but_not_posted (test_sla_monitor.SLATests.test_overdue_without_assignee_is_visible_but_not_posted) ... ok
+test_project_mutations_are_rejected (test_sla_monitor.SLATests.test_project_mutations_are_rejected) ... ok
+test_repeat_only_after_24_hours_since_actual_notification (test_sla_monitor.SLATests.test_repeat_only_after_24_hours_since_actual_notification) ... ok
+test_same_status_event_does_not_restart_clock (test_sla_monitor.SLATests.test_same_status_event_does_not_restart_clock) ... ok
+test_scope_and_sprint_are_enforced (test_sla_monitor.SLATests.test_scope_and_sprint_are_enforced) ... ok
+test_status_change_stops_count_and_records_completed_breach (test_sla_monitor.SLATests.test_status_change_stops_count_and_records_completed_breach) ... ok
+test_status_version_change_before_post_fails_closed (test_sla_monitor.SLATests.test_status_version_change_before_post_fails_closed) ... ok
+test_under_24_elapsed_hours (test_sla_monitor.SLATests.test_under_24_elapsed_hours) ... ok
+test_unrelated_project_field_union_types_do_not_break_metadata (test_sla_monitor.SLATests.test_unrelated_project_field_union_types_do_not_break_metadata) ... ok
+test_workflow_limits_permissions_and_serializes_runs (test_sla_monitor.SLATests.test_workflow_limits_permissions_and_serializes_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.252s
+
+OK

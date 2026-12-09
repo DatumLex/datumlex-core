@@ -1,0 +1,86 @@
+name: Sprint 4 task SLA monitor
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Observe and report without persisting state or posting comments
+        type: boolean
+        default: true
+      initialize_state:
+        description: Explicit first initialization after verifying no trusted state exists
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sprint4-sla-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    if: ${{ github.repository == 'DatumLex/datumlex-core' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    env:
+      PYTHONUTF8: '1'
+      GITHUB_TOKEN: ${{ github.token }}
+      SLA_PROJECTS_TOKEN: ${{ secrets.SLA_PROJECTS_TOKEN }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      INITIALIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.initialize_state }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Validate SLA rules and failure recovery
+        run: python -m unittest discover -s scripts/tests -p test_sla_monitor.py -v
+      - name: Validate credentials and restore trusted state
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, subprocess
+          if not os.environ.get('SLA_PROJECTS_TOKEN'):
+              target = pathlib.Path('output/sla/report/report.json')
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_text(json.dumps({'success': False, 'error': 'Missing SLA_PROJECTS_TOKEN with Projects read access'}))
+              raise SystemExit('SLA_PROJECTS_TOKEN requires read-only organization Projects access')
+          command = ['python', 'scripts/sla_monitor.py', '--restore-state']
+          if os.environ['DRY_RUN'] == 'true':
+              command.append('--allow-empty-state')
+          elif os.environ['INITIALIZE'] == 'true':
+              command.append('--initialize')
+          raise SystemExit(subprocess.call(command))
+          PY
+      - name: Observe project status and enforce reminder interval
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          mode = '--dry-run' if os.environ['DRY_RUN'] == 'true' else '--notify'
+          raise SystemExit(subprocess.call(['python', 'scripts/sla_monitor.py', mode]))
+          PY
+      - name: Persist trusted cumulative history checkpoint
+        if: ${{ always() && env.DRY_RUN != 'true' && hashFiles('output/sla/state/state.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint4-sla-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/sla/state/state.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Save metrics and sanitized failure evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint4-sla-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/sla/report/
+          if-no-files-found: warn
+          retention-days: 90

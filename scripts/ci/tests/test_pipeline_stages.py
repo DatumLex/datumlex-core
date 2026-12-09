@@ -67,10 +67,17 @@ class StageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "exact SHA"):
                     pipeline.require_commit(base, "same")
 
-    def test_single_workflow_preserves_monitoring_without_scheduled_approval(self):
-        workflows = list((pipeline.ROOT / ".github/workflows").glob("*.yml"))
-        self.assertEqual([path.name for path in workflows], ["testes.yml"])
-        text = workflows[0].read_text(encoding="utf-8")
+    def test_one_ci_workflow_and_sla_monitor_have_separate_triggers(self):
+        directory = pipeline.ROOT / ".github/workflows"
+        self.assertEqual({path.name for path in directory.glob("*.yml")}, {"testes.yml", "sla-monitor.yml"})
+        text = (directory / "testes.yml").read_text(encoding="utf-8")
         self.assertIn("process-evidence:", text)
         self.assertIn("github.event_name != 'schedule'", text)
         self.assertIn("ref: main", text)
+        sla = (directory / "sla-monitor.yml").read_text(encoding="utf-8")
+        self.assertIn("schedule:", sla)
+        self.assertIn("workflow_dispatch:", sla)
+        self.assertNotIn("pull_request:", sla)
+        self.assertNotIn("push:", sla)
+        self.assertNotIn("commit-build:", sla)
+        self.assertNotIn("secondary-build:", sla)
