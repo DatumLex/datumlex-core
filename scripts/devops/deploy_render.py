@@ -26,6 +26,25 @@ REPORT_PATH = Path(__file__).resolve().parents[2] / "output" / "cd" / "deploymen
 
 
 def api(base, path, token, body=None):
+    if base == "https://api.github.com":
+        prefix = re.escape(f"/repos/{REPOSITORY}")
+        allowed = prefix + (
+            r"/(?:git/ref/heads/main|actions/runs/[1-9][0-9]*"
+            r"(?:/attempts/[1-9][0-9]*/jobs\?per_page=100&page=[1-9][0-9]*)?)"
+        )
+        valid = re.fullmatch(allowed, path) is not None and body is None
+    elif base == "https://api.render.com/v1":
+        services = "|".join(re.escape(service) for service in SERVICES.values())
+        allowed = (
+            rf"/services/(?:{services})(?:/deploys(?:\?limit=20|/dep-[a-z0-9]+)?)?"
+        )
+        valid = re.fullmatch(allowed, path) is not None
+        if body is not None:
+            valid = valid and path.endswith("/deploys")
+    else:
+        valid = False
+    if not valid:
+        raise ValueError("API host or route does not match the deployment allowlist")
     request = urllib.request.Request(
         base + path,
         headers={

@@ -1,6 +1,7 @@
 """Exercise deployment barriers without GitHub, Render or database mutations."""
 
 import importlib.util
+import io
 import json
 import sys
 import tempfile
@@ -45,6 +46,78 @@ class DeploymentTests(unittest.TestCase):
 
     def test_exact_successful_main_commit_is_accepted(self):
         self.assertEqual(deploy.validate_ci(self.run, self.jobs, SHA), SHA)
+
+    def test_api_traversal_and_unexpected_hosts_are_blocked_before_request(self):
+        service = deploy.SERVICES["backend"]
+        for base, path in [
+            ("https://attacker.invalid", "/services/" + service),
+            ("https://api.render.com/v1", f"/services/{service}/deploys/../../other"),
+            (
+                "https://api.render.com/v1",
+                f"/services/{service}/deploys/dep-123?redirect=other",
+            ),
+            (
+                "https://api.render.com/v1",
+                f"/services/{service}/deploys/%2e%2e%2fother",
+            ),
+            ("https://api.render.com/v1", "/services/srv-unapproved/deploys"),
+            ("https://api.github.com", "/repos/external/fork/git/ref/heads/main"),
+            (
+                "https://api.github.com",
+                f"/repos/{deploy.REPOSITORY}/actions/runs/1/../../secrets",
+            ),
+        ]:
+            with (
+                self.subTest(path=path),
+                patch.object(deploy.urllib.request, "urlopen") as request,
+            ):
+                with self.assertRaises(ValueError):
+                    deploy.api(base, path, "fake-token")
+                request.assert_not_called()
+
+    def test_expected_api_routes_remain_available(self):
+        service = deploy.SERVICES["backend"]
+        routes = [
+            (
+                "https://api.github.com",
+                f"/repos/{deploy.REPOSITORY}/actions/runs/1",
+                None,
+            ),
+            (
+                "https://api.github.com",
+                f"/repos/{deploy.REPOSITORY}/actions/runs/1/attempts/2/jobs?per_page=100&page=1",
+                None,
+            ),
+            (
+                "https://api.github.com",
+                f"/repos/{deploy.REPOSITORY}/git/ref/heads/main",
+                None,
+            ),
+            ("https://api.render.com/v1", f"/services/{service}", None),
+            (
+                "https://api.render.com/v1",
+                f"/services/{service}/deploys?limit=20",
+                None,
+            ),
+            (
+                "https://api.render.com/v1",
+                f"/services/{service}/deploys/dep-123abc",
+                None,
+            ),
+            (
+                "https://api.render.com/v1",
+                f"/services/{service}/deploys",
+                {"commitId": SHA},
+            ),
+        ]
+        for base, path, body in routes:
+            with (
+                self.subTest(path=path),
+                patch.object(deploy.urllib.request, "urlopen") as request,
+            ):
+                request.return_value.__enter__.return_value = io.BytesIO(b"{}")
+                self.assertEqual(deploy.api(base, path, "fake-token", body), {})
+                self.assertEqual(request.call_args.args[0].full_url, base + path)
 
     def test_invalid_ci_provenance_is_blocked(self):
         for field, value in [

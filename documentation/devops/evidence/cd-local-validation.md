@@ -105,3 +105,12 @@ absolute output-path rejection for both commands. Existing CI-control tests pass
 The previous coverage table describes the initial revision, not this correction.
 Hosted CI and SonarCloud must rerun before the correction is considered remotely
 validated. No merge, manual deployment or production database change was made.
+
+The follow-up run `48443995374` passed Commit Build and started both Secondary
+Builds. SonarCloud removed the two high-severity file-path findings but identified
+an additional medium API-traversal finding in URL construction. The publisher now
+rejects non-allowlisted hosts, repositories, service IDs, endpoint shapes and
+deployment identifiers before constructing a request. Encoded traversal and query
+injection are rejected. Local validation after this change: 22 CD/health tests
+passed in 0.064 seconds and the exact strict backend lint reported zero findings.
+Hosted security revalidation remains required.
