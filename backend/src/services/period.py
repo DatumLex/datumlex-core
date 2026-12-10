@@ -10,3 +10,7 @@ HISTORY_START = EARLIEST_DATE
 
 def today():
     return datetime.now(ZoneInfo('America/Sao_Paulo')).date()
+
+def inclusive_days(start: date, end: date) -> int:
+    """Count calendar days, including both dates."""
+    return (end - start).days + 1

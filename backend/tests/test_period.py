@@ -17,10 +17,25 @@ class PeriodUnitTests(SimpleTestCase):
 
         self.assertEqual(local_date.isoformat(), "2026-01-14")
 
+    def test_inclusive_days_counts_both_dates(self):
+        # Arrange
+        start = date(2025, 4, 10)
+        end = date(2025, 4, 14)
+
+        # Act
+        result = period.inclusive_days(start, end)
+
+        # Assert
+        self.assertEqual(result, 5)
+
 
 class StatisticsPeriodTests(SimpleTestCase):
     def setUp(self):
-        clock = patch.object(statistics_service, "today", return_value=date(2026, 1, 15))
+        clock = patch.object(
+            statistics_service,
+            "today",
+            return_value=date(2026, 1, 15),
+        )
         clock.start()
         self.addCleanup(clock.stop)
 
@@ -31,15 +46,20 @@ class StatisticsPeriodTests(SimpleTestCase):
             ("2024-02-29", "2024-03-01"),
         ):
             with self.subTest(start=start, end=end):
-                _, scope = statistics_service.filtered_processes(QueryDict(f"start={start}&end={end}"))
+                params = QueryDict(f"start={start}&end={end}")
+                _, scope = statistics_service.filtered_processes(params)
 
                 self.assertEqual(scope["start"], start)
                 self.assertEqual(scope["end"], end)
 
     def test_february_29_is_rejected_in_a_non_leap_year(self):
         with self.assertRaises(statistics_service.InvalidQuery):
-            statistics_service.filtered_processes(QueryDict("start=2023-02-29&end=2023-03-01"))
+            statistics_service.filtered_processes(
+                QueryDict("start=2023-02-29&end=2023-03-01")
+            )
 
     def test_end_after_today_is_rejected(self):
         with self.assertRaises(statistics_service.InvalidQuery):
-            statistics_service.filtered_processes(QueryDict("start=2026-01-15&end=2026-01-16"))
+            statistics_service.filtered_processes(
+                QueryDict("start=2026-01-15&end=2026-01-16")
+            )
