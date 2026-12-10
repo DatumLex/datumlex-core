@@ -122,3 +122,10 @@ Blueprint drift remain separate documented issues; neither was changed here.
 References: [Render exact-commit deployment](https://api-docs.render.com/reference/create-deploy),
 [deployment retrieval](https://api-docs.render.com/reference/retrieve-deploy),
 [GitHub workflow_run](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run).
+
+## Evidence path security correction
+
+Evidence destinations are fixed in code: `output/cd/deployment.json` and
+`output/cd/api-health.json`, relative to the repository root. Neither command
+accepts an output-path argument. CLI traversal and absolute paths are rejected
+before API requests or report writes.

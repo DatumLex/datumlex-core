@@ -79,3 +79,29 @@ successful Vercel deployment status, while `frontend/vercel.json` is absent on
 main. This does not establish whether a branch push would publish to production,
 but the no-real-deployment constraint cannot be guaranteed. No branch push or
 PR creation was attempted. Railway settings remain owner-reported only.
+
+## PR #220 corrective validation
+
+After explicit publication authorization, commit `a5c2e85` was pushed and
+[PR #220](https://github.com/DatumLex/datumlex-core/pull/220) was opened by Bima0195.
+The first hosted CI run failed:
+https://github.com/DatumLex/datumlex-core/actions/runs/48442242409
+
+Its Commit Build failed after 11.757 seconds at strict backend lint: two new
+E731 diagnostics in `deploy_render.py`. Dependency checks passed. Secondary jobs
+were skipped, the required gate failed, and its sibling matrix job was canceled.
+This demonstrates failure propagation; it does not demonstrate a complete build.
+
+SonarCloud reported two high-severity path-injection alerts at report writes in
+`deploy_render.main` and `monitor_api.main`. Fix: remove the arbitrary `--output`
+option entirely and use constant repository-relative report files. No alert,
+security rule or quality requirement was suppressed. Replace the two assigned
+lambdas with ordinary functions to satisfy the exact CI Ruff configuration.
+
+Local corrective results: strict backend lint reported zero diagnostics; 20 CD/API
+health tests passed in 0.072 seconds, including relative traversal and Unix/Windows
+absolute output-path rejection for both commands. Existing CI-control tests passed
+(21 tests, 7.505 seconds) and SLA tests passed unchanged (27 tests, 0.159 seconds).
+The previous coverage table describes the initial revision, not this correction.
+Hosted CI and SonarCloud must rerun before the correction is considered remotely
+validated. No merge, manual deployment or production database change was made.

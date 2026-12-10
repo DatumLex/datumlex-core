@@ -9,6 +9,7 @@ from pathlib import Path
 from deploy_render import smoke
 
 API_HEALTH = "https://datumlex-demo-api.onrender.com/api/health/"
+REPORT_PATH = Path(__file__).resolve().parents[2] / "output" / "cd" / "api-health.json"
 
 
 def observe(attempts=3, delay=10, check=smoke, sleep=time.sleep):
@@ -32,11 +33,10 @@ def observe(attempts=3, delay=10, check=smoke, sleep=time.sleep):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", required=True, type=Path)
-    args = parser.parse_args()
+    parser.parse_args()
     result = observe()
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    REPORT_PATH.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(result["status"])
     return 0 if result["status"] == "HEALTHY" else 1
 

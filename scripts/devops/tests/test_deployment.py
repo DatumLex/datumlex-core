@@ -180,8 +180,9 @@ class DeploymentTests(unittest.TestCase):
                 patch.object(
                     sys,
                     "argv",
-                    ["deploy_render.py", "--run-id", "1", "--output", str(output)],
+                    ["deploy_render.py", "--run-id", "1"],
                 ),
+                patch.object(deploy, "REPORT_PATH", output),
             ):
                 self.assertEqual(deploy.main(), 1)
             evidence = json.loads(output.read_text())
@@ -222,8 +223,9 @@ class DeploymentTests(unittest.TestCase):
                 patch.object(
                     sys,
                     "argv",
-                    ["deploy_render.py", "--run-id", "1", "--output", str(output)],
+                    ["deploy_render.py", "--run-id", "1"],
                 ),
+                patch.object(deploy, "REPORT_PATH", output),
                 patch.object(deploy, "api", side_effect=fake_api),
             ):
                 self.assertEqual(deploy.main(), 0)
@@ -287,6 +289,23 @@ class DeploymentTests(unittest.TestCase):
 
 
 class HealthTests(unittest.TestCase):
+    def test_report_paths_are_fixed_and_cli_path_arguments_are_rejected(self):
+        self.assertEqual(deploy.REPORT_PATH, ROOT / "output/cd/deployment.json")
+        self.assertEqual(monitor.REPORT_PATH, ROOT / "output/cd/api-health.json")
+        for module, argv in [
+            (deploy, ["deploy_render.py", "--run-id", "1"]),
+            (monitor, ["monitor_api.py"]),
+        ]:
+            for path in ("../../outside.json", "/outside.json", "C:/outside.json"):
+                with (
+                    self.subTest(module=module.__name__, path=path),
+                    patch.object(sys, "argv", argv + ["--output", path]),
+                    patch("sys.stderr"),
+                    self.assertRaises(SystemExit) as stopped,
+                ):
+                    module.main()
+                self.assertEqual(stopped.exception.code, 2)
+
     def test_healthy_api_needs_one_attempt(self):
         result = monitor.observe(check=lambda *args, **kwargs: None)
         self.assertEqual(result["status"], "HEALTHY")

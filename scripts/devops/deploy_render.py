@@ -22,6 +22,7 @@ SERVICES = {
     "backend": "srv-dbed9d0473hc73cuknh0",
     "frontend": "srv-dbed5jrrjlhs73fall7g",
 }
+REPORT_PATH = Path(__file__).resolve().parents[2] / "output" / "cd" / "deployment.json"
 
 
 def api(base, path, token, body=None):
@@ -185,7 +186,6 @@ def main():
     parser.add_argument(
         "--execute", action="store_true", help="Explicitly authorize provider mutation"
     )
-    parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     started = time.monotonic()
     evidence = {
@@ -196,9 +196,10 @@ def main():
     }
     try:
         token = os.environ["GH_TOKEN"]
-        github = lambda path: api(
-            "https://api.github.com", f"/repos/{REPOSITORY}" + path, token
-        )
+
+        def github(path):
+            return api("https://api.github.com", f"/repos/{REPOSITORY}" + path, token)
+
         run = github(f"/actions/runs/{args.run_id}")
         jobs, page = [], 1
         while True:
@@ -216,9 +217,9 @@ def main():
             if os.environ.get("CD_ENABLED") != "true":
                 raise ValueError("CD_ENABLED must explicitly authorize execution")
             render_token = os.environ["RENDER_API_KEY"]
-            render = lambda path, body=None: api(
-                "https://api.render.com/v1", path, render_token, body
-            )
+
+            def render(path, body=None):
+                return api("https://api.render.com/v1", path, render_token, body)
 
             def check_current():
                 if github("/git/ref/heads/main")["object"]["sha"] != sha:
@@ -235,8 +236,8 @@ def main():
         )
     finally:
         evidence["duration_seconds"] = round(time.monotonic() - started, 3)
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+        REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        REPORT_PATH.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
         print(evidence["status"])
     return 0 if evidence["status"] in {"SUCCESS", "READY_DRY_RUN"} else 1
 

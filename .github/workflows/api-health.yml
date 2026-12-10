@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Check PostgreSQL-backed API readiness
-        run: python scripts/devops/monitor_api.py --output output/cd/api-health.json
+        run: python scripts/devops/monitor_api.py
       - name: Preserve health evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

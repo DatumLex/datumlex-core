@@ -57,8 +57,7 @@ jobs:
           if [[ "$EVENT_NAME" == "workflow_run" && "$CD_ENABLED" == "true" ]]; then
             args+=(--execute)
           fi
-          python scripts/devops/deploy_render.py --run-id "$CI_RUN_ID" \
-            --output output/cd/deployment.json "${args[@]}"
+          python scripts/devops/deploy_render.py --run-id "$CI_RUN_ID" "${args[@]}"
       - name: Save deployment evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
