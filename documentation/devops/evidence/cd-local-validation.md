@@ -114,3 +114,10 @@ deployment identifiers before constructing a request. Encoded traversal and quer
 injection are rejected. Local validation after this change: 22 CD/health tests
 passed in 0.064 seconds and the exact strict backend lint reported zero findings.
 Hosted security revalidation remains required.
+
+The next hosted scan still reported the API-traversal finding despite the route
+allowlist. The request builder was therefore hardened further: it no longer uses
+the input path in the outgoing URL. It constructs canonical URLs from fixed
+hosts/repository/service constants, parsed integer run/attempt/page IDs and an
+allowlisted, encoded deployment identifier. The same adversarial and positive
+route tests pass (22 tests, 0.068 seconds); strict backend lint remains clean.

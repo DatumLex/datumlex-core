@@ -6,6 +6,7 @@ import os
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,27 +27,45 @@ REPORT_PATH = Path(__file__).resolve().parents[2] / "output" / "cd" / "deploymen
 
 
 def api(base, path, token, body=None):
+    url = None
     if base == "https://api.github.com":
-        prefix = re.escape(f"/repos/{REPOSITORY}")
-        allowed = prefix + (
-            r"/(?:git/ref/heads/main|actions/runs/[1-9][0-9]*"
-            r"(?:/attempts/[1-9][0-9]*/jobs\?per_page=100&page=[1-9][0-9]*)?)"
+        prefix = f"/repos/{REPOSITORY}"
+        if body is None and path == prefix + "/git/ref/heads/main":
+            url = (
+                "https://api.github.com/repos/DatumLex/datumlex-core/git/ref/heads/main"
+            )
+        match = re.fullmatch(re.escape(prefix) + r"/actions/runs/([1-9][0-9]*)", path)
+        if body is None and match:
+            url = f"https://api.github.com/repos/DatumLex/datumlex-core/actions/runs/{int(match[1])}"
+        match = re.fullmatch(
+            re.escape(prefix)
+            + r"/actions/runs/([1-9][0-9]*)/attempts/([1-9][0-9]*)/jobs\?per_page=100&page=([1-9][0-9]*)",
+            path,
         )
-        valid = re.fullmatch(allowed, path) is not None and body is None
+        if body is None and match:
+            url = (
+                f"https://api.github.com/repos/DatumLex/datumlex-core/actions/runs/{int(match[1])}"
+                f"/attempts/{int(match[2])}/jobs?per_page=100&page={int(match[3])}"
+            )
     elif base == "https://api.render.com/v1":
-        services = "|".join(re.escape(service) for service in SERVICES.values())
-        allowed = (
-            rf"/services/(?:{services})(?:/deploys(?:\?limit=20|/dep-[a-z0-9]+)?)?"
-        )
-        valid = re.fullmatch(allowed, path) is not None
-        if body is not None:
-            valid = valid and path.endswith("/deploys")
-    else:
-        valid = False
-    if not valid:
+        for service in SERVICES.values():
+            prefix = "/services/" + service
+            for suffix in ("", "/deploys", "/deploys?limit=20"):
+                if path == prefix + suffix and (body is None or suffix == "/deploys"):
+                    url = "https://api.render.com/v1/services/" + service + suffix
+            match = re.fullmatch(re.escape(prefix) + r"/deploys/(dep-[a-z0-9]+)", path)
+            if body is None and match:
+                identifier = urllib.parse.quote(match[1], safe="")
+                url = (
+                    "https://api.render.com/v1/services/"
+                    + service
+                    + "/deploys/"
+                    + identifier
+                )
+    if url is None:
         raise ValueError("API host or route does not match the deployment allowlist")
     request = urllib.request.Request(
-        base + path,
+        url,
         headers={
             "Authorization": f"Bearer {token}",
             "Accept": "application/json",
