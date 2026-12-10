@@ -1,0 +1,73 @@
+name: DatumLex CD
+
+# Publication remains disabled unless explicitly enabled after environment review.
+
+on:
+  workflow_run:
+    workflows: [DatumLex CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ci_run_id:
+        description: Successful official push-to-main CI run ID (dry-run only)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: datumlex-render-publication
+  cancel-in-progress: false
+
+jobs:
+  deployment:
+    if: >-
+      github.repository == 'DatumLex/datumlex-core' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: render-production
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Validate deployment safety tests
+        run: python -m unittest discover -s scripts/devops/tests -v
+      - name: Assess or publish the CI-approved version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          CD_ENABLED: ${{ vars.CD_ENABLED }}
+          CD_READINESS_JSON: ${{ vars.CD_READINESS_JSON }}
+          CI_RUN_ID: ${{ github.event.workflow_run.id || inputs.ci_run_id }}
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          args=()
+          if [[ "$EVENT_NAME" == "workflow_run" && "$CD_ENABLED" == "true" ]]; then
+            args+=(--execute)
+          fi
+          python scripts/devops/deploy_render.py --run-id "$CI_RUN_ID" "${args[@]}"
+      - name: Save deployment evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/cd/
+          retention-days: 30
+      - name: Report failure and recovery boundary
+        if: failure()
+        run: |
+          echo '::error::Deployment blocked or failed. Inspect evidence before any recovery.'
+          echo '## Deployment blocked or failed' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Review database compatibility before rollback. No automatic database recovery was attempted.' >> "$GITHUB_STEP_SUMMARY"
