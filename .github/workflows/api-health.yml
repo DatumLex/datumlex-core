@@ -1,0 +1,39 @@
+name: DatumLex API Health
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: datumlex-api-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    if: github.repository == 'DatumLex/datumlex-core'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Check PostgreSQL-backed API readiness
+        run: python scripts/devops/monitor_api.py --output output/cd/api-health.json
+      - name: Preserve health evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-health-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/cd/api-health.json
+          retention-days: 30
+      - name: Report unavailable API
+        if: failure()
+        run: echo '::error::API health monitoring failed. Inspect evidence before recovery.'

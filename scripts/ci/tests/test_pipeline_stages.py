@@ -69,7 +69,15 @@ class StageTests(unittest.TestCase):
 
     def test_one_ci_workflow_and_sla_monitor_have_separate_triggers(self):
         directory = pipeline.ROOT / ".github/workflows"
-        self.assertEqual({path.name for path in directory.glob("*.yml")}, {"testes.yml", "sla-monitor.yml"})
+        workflows = list(directory.glob("*.yml")) + list(directory.glob("*.yaml"))
+        names = {path.name for path in workflows}
+        self.assertLessEqual({"testes.yml", "sla-monitor.yml"}, names)
+        self.assertLessEqual(names, {"testes.yml", "sla-monitor.yml", "cd.yml", "api-health.yml"})
+        for path in workflows:
+            if path.name != "testes.yml":
+                operational = path.read_text(encoding="utf-8")
+                self.assertNotIn("name: Commit Build", operational)
+                self.assertNotIn("name: Secondary Build", operational)
         text = (directory / "testes.yml").read_text(encoding="utf-8")
         self.assertIn("process-evidence:", text)
         self.assertIn("github.event_name != 'schedule'", text)
@@ -81,3 +89,31 @@ class StageTests(unittest.TestCase):
         self.assertNotIn("push:", sla)
         self.assertNotIn("commit-build:", sla)
         self.assertNotIn("secondary-build:", sla)
+
+    def test_workflow_inventory_rejects_unapproved_publishers(self):
+        original = pipeline.ROOT / ".github/workflows"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            workflows = root / ".github/workflows"
+            workflows.mkdir(parents=True)
+            for name in ("testes.yml", "sla-monitor.yml"):
+                (workflows / name).write_bytes((original / name).read_bytes())
+            (workflows / "unapproved.yml").write_text("name: Unapproved publisher\n", encoding="utf-8")
+            with patch.object(pipeline, "ROOT", root), self.assertRaises(AssertionError):
+                self.test_one_ci_workflow_and_sla_monitor_have_separate_triggers()
+
+    def test_workflow_inventory_allows_operations_without_duplicate_ci(self):
+        original = pipeline.ROOT / ".github/workflows"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            workflows = root / ".github/workflows"
+            workflows.mkdir(parents=True)
+            for name in ("testes.yml", "sla-monitor.yml"):
+                (workflows / name).write_bytes((original / name).read_bytes())
+            for name in ("cd.yml", "api-health.yml"):
+                (workflows / name).write_text("name: Operational workflow\n", encoding="utf-8")
+            with patch.object(pipeline, "ROOT", root):
+                self.test_one_ci_workflow_and_sla_monitor_have_separate_triggers()
+            (workflows / "cd.yml").write_text("name: Commit Build\n", encoding="utf-8")
+            with patch.object(pipeline, "ROOT", root), self.assertRaises(AssertionError):
+                self.test_one_ci_workflow_and_sla_monitor_have_separate_triggers()
