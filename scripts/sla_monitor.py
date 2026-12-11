@@ -20,6 +20,7 @@ PROJECT = "PVT_kwDOEzCF4s4BiZg5"
 TASKS = tuple(range(209, 215))
 ARTIFACT = "sprint4-sla-state-v1"
 DAY = 86400
+SLA_SECONDS = 600
 MAX_PAGES = 200
 
 
