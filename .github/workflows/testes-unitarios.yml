@@ -1,0 +1,131 @@
+name: Unit Tests
+
+on:
+  workflow_dispatch:
+  # Run on the feature branch before manual dispatch is available on main.
+  push:
+    branches: [ci/testes-unitarios]
+    paths:
+      - .github/workflows/testes-unitarios.yml
+      - scripts/ci/unit-report.py
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (Pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHON_DOTENV_DISABLED: '1'
+      DATABASE_URL: ''
+      DJANGO_SETTINGS_MODULE: config.settings
+      DJANGO_SECRET_KEY: disposable-local-runner-key
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - name: Run backend unit tests
+        if: ${{ !cancelled() }}
+        run: python scripts/ci/check.py unit
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: unit-backend
+          path: output/ci/unit.xml
+
+  frontend:
+    name: Frontend (Node.js)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: python -m pip install -r ../backend/requirements.txt
+      - run: npm ci
+      - name: Start the API and record its health response
+        working-directory: .
+        env:
+          PYTHON_DOTENV_DISABLED: '1'
+          DATABASE_URL: ''
+          DJANGO_SECRET_KEY: disposable-local-runner-key
+        run: |
+          mkdir -p output/ci
+          python backend/manage.py migrate --noinput
+          python backend/manage.py runserver 127.0.0.1:8000 --noreload > "$RUNNER_TEMP/api.log" 2>&1 &
+          curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 1 --max-time 3 \
+            http://127.0.0.1:8000/api/health/ --output output/ci/health.json
+          cat output/ci/health.json
+      - name: Start the frontend and capture the sign-in screen
+        run: |
+          mkdir -p ../output/ci
+          npm run dev -- --host 127.0.0.1 --port 5173 --strictPort > "$RUNNER_TEMP/vite.log" 2>&1 &
+          curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 1 --max-time 3 http://127.0.0.1:5173/ -o /dev/null
+          npx --no-install playwright install chromium
+          npx --no-install playwright screenshot --browser chromium --viewport-size "1280,800" \
+            --timeout 30000 --wait-for-selector 'input[name="login"]' \
+            http://127.0.0.1:5173/ ../output/ci/application.png
+      - name: Run frontend unit tests
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p ../output/ci
+          node --test --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=junit --test-reporter-destination=../output/ci/frontend.xml "tests/unit/*.test.mjs"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: unit-frontend
+          path: |
+            output/ci/frontend.xml
+            output/ci/application.png
+            output/ci/health.json
+
+  report:
+    name: HTML Report
+    needs: [backend, frontend]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: unit-*
+          path: output/ci
+          merge-multiple: true
+      - name: Generate the HTML report and run summary
+        if: ${{ !cancelled() }}
+        env:
+          BACKEND_JOB: ${{ needs.backend.result }}
+          FRONTEND_JOB: ${{ needs.frontend.result }}
+        run: python scripts/ci/unit-report.py
+      - name: Upload the HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-report
+          path: output/ci/index.html
+          if-no-files-found: error
