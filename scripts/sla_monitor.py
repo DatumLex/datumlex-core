@@ -223,16 +223,16 @@ def observe(state, snapshot, now):
     episode = hashlib.sha256(f"{REPOSITORY}:{PROJECT}:{key}:{anchor}".encode()).hexdigest()
     breaches = task.setdefault("breaches", {})
     for period in intervals:
-        if period["status"].casefold() == "in progress" and period["seconds"] > DAY:
+        if period["status"].casefold() == "in progress" and period["seconds"] > SLA_SECONDS:
             period_anchor = period.get("episode_anchor", period["id"])
             breach_id = hashlib.sha256(f"{REPOSITORY}:{PROJECT}:{key}:{period_anchor}".encode()).hexdigest()
             breach = breaches.setdefault(breach_id, {"first_detected_at": iso(now)})
-            breach.update(deadline_at=iso(timestamp(period["at"]) + timedelta(seconds=DAY)),
+            breach.update(deadline_at=iso(timestamp(period["at"]) + timedelta(seconds=SLA_SECONDS)),
                           source=period["source"], backfilled=period["ended_at"] is not None,
                           assignees_at_observation=snapshot["assignees"])
     return {"number": snapshot["number"], "status": status, "assignees": snapshot["assignees"],
             "active": active, "intervals": intervals, "episode": episode,
-            "overdue": status.casefold() == "in progress" and active["seconds"] > DAY,
+            "overdue": status.casefold() == "in progress" active["seconds"] > SLA_SECONDS,
             "time_provenance": active["source"],
             "status_version": snapshot.get("status_version"), "item_id": snapshot["item_id"],
             "limitation": "Entry time is a first observation, not a proven transition" if active["source"] != "project_status_event" else None}
@@ -298,7 +298,7 @@ def summarize(rows):
             stage["completed_intervals"] += period["ended_at"] is not None
             if period["status"].casefold() == "in progress" and period["ended_at"]:
                 completed.append(period)
-    met = sum(p["seconds"] <= DAY for p in completed)
+    met = sum(p["seconds"] <= SLA_SECONDS for p in completed)
     return {"stage_time": stages, "completed_in_progress_intervals": len(completed),
             "completed_within_sla": met, "completed_breached_sla": len(completed) - met,
             "completed_compliance_rate": met / len(completed) if completed else None,
@@ -328,7 +328,7 @@ def monitor(api, state, snapshots, now, dry_run=True, state_path=None):
             mentions = " ".join("@" + u for u in row["assignees"])
             body = (f"{marker(row['episode'])}\n{mentions} — Sprint 4 SLA exceeded.\n\n"
                     f"Task #{row['number']} has remained In progress for {row['active']['seconds'] / 3600:.2f} hours "
-                    f"(SLA: 24 elapsed hours). Entry: {row['active']['at']}; source: {row['time_provenance']}.\n\n"
+                    f"(SLA: 10 elapsed minutes). Entry: {row['active']['at']}; source: {row['time_provenance']}.\n\n"
                     "Please update the task or record its blocker. This reminder repeats no sooner than 24 hours "
                     "after the previous reminder and stops when the status changes.\n")
             result = api.request("POST", f"repos/{REPOSITORY}/issues/{row['number']}/comments", {"body": body})
