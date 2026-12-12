@@ -1,8 +1,8 @@
-name: Testes unitários
+name: Unit Tests
 
 on:
   workflow_dispatch:
-  # Demonstração independente antes de disponibilizar o botão na main.
+  # Run on the feature branch before manual dispatch is available on main.
   push:
     branches: [ci/testes-unitarios]
     paths:
@@ -32,7 +32,7 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements*.txt
       - run: python -m pip install -r backend/requirements-dev.txt
-      - name: Executar os testes unitários do backend
+      - name: Run backend unit tests
         if: ${{ !cancelled() }}
         run: python scripts/ci/check.py unit
       - uses: actions/upload-artifact@v4
@@ -64,7 +64,7 @@ jobs:
           cache-dependency-path: backend/requirements*.txt
       - run: python -m pip install -r ../backend/requirements.txt
       - run: npm ci
-      - name: Iniciar a API no runner e registrar sua resposta
+      - name: Start the API and record its health response
         working-directory: .
         env:
           PYTHON_DOTENV_DISABLED: '1'
@@ -77,7 +77,7 @@ jobs:
           curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 1 --max-time 3 \
             http://127.0.0.1:8000/api/health/ --output output/ci/health.json
           cat output/ci/health.json
-      - name: Iniciar a interface e capturar a tela de entrada
+      - name: Start the frontend and capture the sign-in screen
         run: |
           mkdir -p ../output/ci
           npm run dev -- --host 127.0.0.1 --port 5173 --strictPort > "$RUNNER_TEMP/vite.log" 2>&1 &
@@ -85,8 +85,8 @@ jobs:
           npx --no-install playwright install chromium
           npx --no-install playwright screenshot --browser chromium --viewport-size "1280,800" \
             --timeout 30000 --wait-for-selector 'input[name="login"]' \
-            http://127.0.0.1:5173/ ../output/ci/aplicacao.png
-      - name: Executar os testes unitários do frontend
+            http://127.0.0.1:5173/ ../output/ci/application.png
+      - name: Run frontend unit tests
         if: ${{ !cancelled() }}
         run: |
           mkdir -p ../output/ci
@@ -98,11 +98,11 @@ jobs:
           name: unit-frontend
           path: |
             output/ci/frontend.xml
-            output/ci/aplicacao.png
+            output/ci/application.png
             output/ci/health.json
 
-  relatorio:
-    name: Relatório HTML
+  report:
+    name: HTML Report
     needs: [backend, frontend]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -116,16 +116,16 @@ jobs:
           pattern: unit-*
           path: output/ci
           merge-multiple: true
-      - name: Gerar HTML e resumo da execução
+      - name: Generate the HTML report and run summary
         if: ${{ !cancelled() }}
         env:
           BACKEND_JOB: ${{ needs.backend.result }}
           FRONTEND_JOB: ${{ needs.frontend.result }}
         run: python scripts/ci/unit-report.py
-      - name: Publicar o relatório para download
+      - name: Upload the HTML report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: relatorio-testes-unitarios
+          name: unit-test-report
           path: output/ci/index.html
           if-no-files-found: error
